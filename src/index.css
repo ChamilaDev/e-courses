@@ -175,6 +175,9 @@
   --deep-muted: #a9a8dd;      /* footer legal line */
   --deep-line-2: #4a46a8;     /* button and field borders on deep */
   --deep-ring: #3d39a0;       /* large thin circle outlines, the only decoration on deep (DESIGN.md) */
+  --visa: #1a1f71;            /* payment method logo tiles (reference/Checkout.dc.html) */
+  --paypal: #003087;
+  --paypal-bg: #e8f1fb;
 }
 @theme inline {
   --color-brand-on-deep: var(--brand-on-deep);
@@ -184,6 +187,9 @@
   --color-deep-muted: var(--deep-muted);
   --color-deep-line-2: var(--deep-line-2);
   --color-deep-ring: var(--deep-ring);
+  --color-visa: var(--visa);
+  --color-paypal: var(--paypal);
+  --color-paypal-bg: var(--paypal-bg);
 }
 
 /* ---- Layout ---- */

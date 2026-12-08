@@ -14,6 +14,10 @@ type CartState = {
   moveToCart: (id: string) => void
   removeSaved: (id: string) => void
   clear: () => void
+  /** Applied promotion code (display only: demo prices already include the discount) */
+  coupon: string | null
+  applyCoupon: (code: string) => void
+  removeCoupon: () => void
 }
 
 const without = (list: string[], id: string) => list.filter((x) => x !== id)
@@ -31,8 +35,11 @@ export const useCart = create<CartState>()(
       moveToCart: (id) => set((s) => ({ saved: without(s.saved, id), items: withId(s.items, id) })),
       removeSaved: (id) => set((s) => ({ saved: without(s.saved, id) })),
       clear: () => set({ items: [] }),
+      coupon: "WINTER26",
+      applyCoupon: (code) => set({ coupon: code.trim().toUpperCase() }),
+      removeCoupon: () => set({ coupon: null }),
     }),
-    { name: "lumio-cart", version: 1, partialize: (s) => ({ items: s.items, saved: s.saved }) }
+    { name: "lumio-cart", version: 1, partialize: (s) => ({ items: s.items, saved: s.saved, coupon: s.coupon }) }
   )
 )
 
