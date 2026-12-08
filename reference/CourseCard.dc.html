@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CourseCard — Lumio</title>
+<link rel="stylesheet" href="./lm.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="lm" style="overflow: visible; background: transparent">
+<div class="cc">
+<button class="wish {{wishCls}}" type="button" aria-label="Save to wishlist" aria-pressed="{{wishSel}}" onClick="{{toggleWish}}"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12.6L12 20l-7.5-7.4A5 5 0 1 1 12 6a5 5 0 1 1 7.5 6.6z"/></svg></button>
+<a href="Course.dc.html" class="col" style="gap: 10px">
+<div class="thumb {{c.motif}}" style="background: {{c.bg}}; color: {{c.fg}}">
+<span class="glyph ff" style="font-weight: 700; font-size: 18px">{{c.glyph}}</span>
+<span class="tt">{{c.thumb}}</span>
+</div>
+<h3>{{c.title}}</h3>
+</a>
+<p class="xs t3">{{c.inst}}</p>
+<div class="row" style="gap: 6px"><span class="rate sm">{{c.rating}}</span><span class="stars"><svg class="i s14 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s14 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s14 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s14 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s14 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span><span class="xs t3">({{c.reviews}})</span></div>
+<p class="xs t3">{{c.hours}} total hours · {{c.lectures}} lectures · {{c.level}}</p>
+<div class="row" style="gap: 8px"><span class="price" style="font-size: 17px">{{c.price}}</span><span class="was">{{c.was}}</span><span class="grow"></span><sc-if value="{{hasBadge}}" hint-placeholder-val="{{ true }}"><span class="tag {{c.bcls}}">{{c.badge}}</span></sc-if></div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"course":{"editor":null},"variant":{"editor":"enum","options":["grid","row"],"default":"grid"},"$preview":{"width":300,"height":380}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const c = this.props.course || { id: 'react', title: 'React & TypeScript: Build Real-World Apps', thumb: 'React + TS', inst: 'Daniel Okafor', rating: '4.8', reviews: '12,480', hours: '38.5', lectures: 312, level: 'All levels', price: '$14.99', was: '$89.99', badge: 'Bestseller', bcls: 'tag-best', bg: '#1e1b4b', fg: '#c7d2fe', motif: 'm-grid', glyph: '</>' };
+    return {
+      c, hasBadge: !!c.badge,
+      wishCls: st.wish ? 'on' : '', wishSel: st.wish ? 'true' : 'false',
+      toggleWish: () => this.setState({ wish: !st.wish })
+    };
+  }
+}
+
+</script>
+</body>
+</html>

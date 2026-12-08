@@ -1,0 +1,179 @@
+/* Lumio — Tailwind CSS v4 + shadcn/ui theme. Copy to src/index.css.
+   Light only. Indigo primary, deep indigo for dark bands, amber for ratings. Poppins (headings) + Figtree (body). */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  --radius: 12px;
+
+  --bg: #f7f7fb;          /* page */
+  --surface: #ffffff;     /* cards, header */
+  --sunken: #f1f1f7;      /* accordion headers, segmented bg */
+  --hover: #ececf5;       /* hover fill, progress track */
+  --line: #e6e6ef;
+  --line-2: #d6d6e4;      /* inputs, secondary buttons */
+  --ink: #14142b;
+  --ink-2: #4a4a68;
+  --ink-3: #686884;       /* meta text (5.0:1 on white) */
+  --ink-4: #a3a3b8;       /* decorative only */
+
+  --brand: #4f46e5;       /* indigo-600: buttons, links, active tabs */
+  --brand-hover: #4338ca;
+  --brand-soft: #eef0ff;
+  --brand-line: #c9cbfb;
+  --brand-ink: #3730a3;   /* text on brand-soft */
+  --deep: #1e1b4b;        /* course hero, footer, my-learning header, CTA band */
+  --deep-2: #2a2668;      /* tiles inside deep areas */
+  --deep-ink: #c7c6ef;    /* secondary text on deep */
+
+  --star: #f59e0b;        /* star icons only */
+  --amber: #a15c07;       /* rating numbers */
+  --amber-bg: #fdf3d6;    /* Bestseller tag (text #7a4600) */
+  --green: #047857;
+  --green-bg: #e3f6ed;
+  --red: #be123c;
+  --red-bg: #fde8ee;
+
+  --shadow-xs: 0 1px 2px rgb(20 20 43 / 0.05);
+  --shadow-pop: 0 24px 48px -16px rgb(30 27 75 / 0.22), 0 4px 10px rgb(20 20 43 / 0.06);
+
+  /* shadcn roles */
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--brand);
+  --primary-foreground: #ffffff;
+  --secondary: var(--sunken);
+  --secondary-foreground: var(--ink);
+  --muted: var(--sunken);
+  --muted-foreground: var(--ink-3);
+  --accent: var(--hover);
+  --accent-foreground: var(--ink);
+  --destructive: var(--red);
+  --border: var(--line);
+  --input: var(--line-2);
+  --ring: var(--brand);
+}
+
+@theme inline {
+  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-hover: var(--hover);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-4: var(--ink-4);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-line: var(--brand-line);
+  --color-brand-ink: var(--brand-ink);
+  --color-deep: var(--deep);
+  --color-deep-2: var(--deep-2);
+  --color-deep-ink: var(--deep-ink);
+  --color-star: var(--star);
+  --color-amber: var(--amber);
+  --color-amber-bg: var(--amber-bg);
+  --color-green: var(--green);
+  --color-green-bg: var(--green-bg);
+  --color-red: var(--red);
+  --color-red-bg: var(--red-bg);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;   /* buttons, inputs, thumbnails */
+  --radius-xl: 18px;   /* cards */
+  --radius-2xl: 24px;  /* big panels, CTA band */
+
+  --shadow-xs: var(--shadow-xs);
+  --shadow-pop: var(--shadow-pop);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-ping-soft: ping-soft 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  --animate-grow-x: grow-x 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  @keyframes ping-soft { 0% { opacity: 0.6; transform: scale(0.7); } 80%, 100% { opacity: 0; transform: scale(1.5); } }
+  @keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
+
+@layer base {
+  * { @apply border-line; }
+  body { @apply bg-bg font-sans text-ink antialiased; font-size: 15.5px; line-height: 1.55; }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+}
+
+/* Type */
+@utility text-display { font-family: var(--font-display); font-size: clamp(40px, 5vw, 64px); line-height: 1.08; font-weight: 600; letter-spacing: -0.03em; }
+@utility text-h1 { font-family: var(--font-display); font-size: clamp(30px, 3.2vw, 40px); line-height: 1.15; font-weight: 600; letter-spacing: -0.025em; }
+@utility text-h2 { font-family: var(--font-display); font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; }
+@utility text-h3 { font-family: var(--font-display); font-size: 20px; line-height: 1.3; font-weight: 600; }
+@utility text-lead { font-size: 18px; line-height: 1.6; color: var(--ink-2); }
+@utility eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand); }
+
+/* Generated course-cover patterns (pattern colour = currentColor at 22%) */
+@utility cover-pattern { position: relative; isolation: isolate; &::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0.22; } }
+@utility motif-dots { &::before { background-image: radial-gradient(currentColor 1.4px, transparent 1.5px); background-size: 14px 14px; } }
+@utility motif-lines { &::before { background-image: repeating-linear-gradient(-45deg, currentColor 0 1.5px, transparent 1.5px 12px); } }
+@utility motif-grid { &::before { background-image: linear-gradient(currentColor 1px, transparent 1px), linear-gradient(90deg, currentColor 1px, transparent 1px); background-size: 22px 22px; } }
+@utility motif-rings { &::before { background-image: repeating-radial-gradient(circle at 85% 20%, currentColor 0 1.5px, transparent 1.5px 16px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---- shadcn/ui (radix-nova) state variants ----
+   The generated components use data-open:, data-checked:, data-active: … which map to Radix's data-state attributes.
+   Lumio is light only: `dark:` only applies inside an explicit .dark class, never from the OS setting. */
+@custom-variant dark (&:is(.dark *));
+@custom-variant data-open { &:where([data-state="open"]), &:where([data-open]:not([data-open="false"])) { @slot; } }
+@custom-variant data-closed { &:where([data-state="closed"]), &:where([data-closed]:not([data-closed="false"])) { @slot; } }
+@custom-variant data-checked { &:where([data-state="checked"]), &:where([data-checked]:not([data-checked="false"])) { @slot; } }
+@custom-variant data-unchecked { &:where([data-state="unchecked"]), &:where([data-unchecked]:not([data-unchecked="false"])) { @slot; } }
+@custom-variant data-selected { &:where([data-selected="true"]) { @slot; } }
+@custom-variant data-disabled { &:where([data-disabled="true"]), &:where([data-disabled]:not([data-disabled="false"])) { @slot; } }
+@custom-variant data-active { &:where([data-state="active"]), &:where([data-active]:not([data-active="false"])) { @slot; } }
+@custom-variant data-horizontal { &:where([data-orientation="horizontal"]) { @slot; } }
+@custom-variant data-vertical { &:where([data-orientation="vertical"]) { @slot; } }
+
+/* ---- Extra tokens from DESIGN.md and the approved references ---- */
+:root {
+  --brand-on-deep: #a5b4fc;   /* active tab bar on deep headers */
+  --deep-line: #34307a;       /* dividers on deep headers */
+  --amber-ink: #7a4600;       /* Bestseller tag text (DESIGN.md → Tag) */
+}
+@theme inline {
+  --color-brand-on-deep: var(--brand-on-deep);
+  --color-deep-line: var(--deep-line);
+  --color-amber-ink: var(--amber-ink);
+}

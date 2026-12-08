@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in</title>
+<link rel="stylesheet" href="./lm.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="lm" style="min-height: 1000px">
+<div class="g-m1" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 1000px">
+<section class="col" style="padding: 40px 64px; gap: 0">
+<a class="logo" href="Main.dc.html"><i><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 17a8 8 0 0 1 16 0"></path><path d="M12 5V3M5.6 8.6 4.2 7.2M18.4 8.6l1.4-1.4M2 17h20"></path></svg></i>Lumio</a>
+<div class="col" style="flex: 1; justify-content: center; max-width: 420px; width: 100%; margin: 0 auto; gap: 24px; padding: 48px 0">
+<div class="col rise a1" style="gap: 8px"><h1 class="h1">{{title}}</h1><p class="t2">{{subtitle}}</p></div>
+<div class="row rise a2" role="tablist" aria-label="Sign in or sign up" style="padding: 4px; border-radius: 12px; background: var(--sunken); gap: 4px">
+<button class="btn sm grow" type="button" role="tab" aria-selected="{{inSel}}" onClick="{{toIn}}" style="{{inStyle}}">Log in</button>
+<button class="btn sm grow" type="button" role="tab" aria-selected="{{upSel}}" onClick="{{toUp}}" style="{{upStyle}}">Sign up</button>
+</div>
+<div class="col rise a3" style="gap: 10px">
+<button class="btn btn-s" type="button" style="width: 100%"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7z"></path><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"></path><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8z"></path><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"></path></svg>Continue with Google</button>
+<button class="btn btn-s" type="button" style="width: 100%"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.5 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"></path></svg>Continue with Apple</button>
+</div>
+<div class="row xs t3 rise a3" style="gap: 12px"><span class="grow rule"></span>or with email<span class="grow rule"></span></div>
+<form class="col rise a4" style="gap: 14px" onSubmit="{{submit}}">
+<sc-if value="{{isUp}}" hint-placeholder-val="{{ false }}"><label class="field" style="animation: lm-fade .4s both"><span class="flabel">Full name</span><input class="inp" type="text" autocomplete="name" placeholder="Sara Fernando"></label></sc-if>
+<label class="field"><span class="flabel">Email</span><input class="inp" type="email" autocomplete="email" placeholder="you@example.com"></label>
+<label class="field"><span class="row sp"><span class="flabel">Password</span><sc-if value="{{isIn}}" hint-placeholder-val="{{ true }}"><a href="#" class="sm tb" style="font-weight: 600">Forgot password?</a></sc-if></span><span class="row" style="position: relative"><input class="inp" type="{{pwType}}" autocomplete="current-password" placeholder="At least 8 characters" style="padding-right: 48px"><button class="icb" type="button" aria-label="{{pwLabel}}" onClick="{{togglePw}}" style="position: absolute; right: 2px; width: 44px; height: 44px"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></button></span></label>
+<button class="btn btn-p lg" type="submit" style="width: 100%; margin-top: 6px">{{cta}}</button>
+<p class="xs t3" style="text-align: center">By continuing you agree to Lumio’s <a href="#" class="tb" style="text-decoration: underline">Terms</a> and <a href="#" class="tb" style="text-decoration: underline">Privacy Policy</a>.</p>
+</form>
+</div>
+</section>
+<section class="deep hide-m" style="position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 64px">
+<div aria-hidden="true" style="position: absolute; right: -160px; top: -160px; width: 560px; height: 560px; border-radius: 50%; border: 1px solid #3d39a0"></div>
+<div aria-hidden="true" style="position: absolute; right: -60px; top: -60px; width: 360px; height: 360px; border-radius: 50%; border: 1px solid #3d39a0"></div>
+<div style="position: relative; height: 380px; margin-bottom: 40px">
+<div class="card float" style="position: absolute; left: 0; top: 20px; width: 300px; padding: 12px; border: 0; box-shadow: 0 30px 60px -20px rgba(0,0,0,.5)"><div class="thumb m-rings" style="background: #fbd5c4; color: #7c2d12"><span class="glyph ff" style="font-weight: 700; font-size: 16px; width: 46px; height: 46px">Aa</span><span class="tt" style="font-size: 16px">UI Design in Figma</span></div><div class="col" style="padding: 12px 4px 4px; gap: 6px; color: var(--ink)"><b class="sm">UI Design Fundamentals</b><div class="bar"><span style="width: 72%"></span></div><span class="xs t3">72% complete</span></div></div>
+<div class="card float2" style="position: absolute; right: 0; top: 140px; width: 280px; padding: 12px; border: 0; box-shadow: 0 30px 60px -20px rgba(0,0,0,.5)"><div class="thumb m-lines" style="background: #4f46e5; color: #e0e7ff"><span class="glyph ff" style="font-weight: 700; font-size: 16px; width: 46px; height: 46px">AI</span><span class="tt" style="font-size: 16px">AI Agents with LangGraph</span></div><div class="row sp" style="padding: 12px 4px 4px; color: var(--ink)"><span class="tag tag-new">New</span><span class="row sm" style="gap: 4px"><b class="rate">4.8</b><span style="color: var(--star)"><svg class="i s13 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span></span></div></div>
+</div>
+<figure style="margin: 0; position: relative; max-width: 520px">
+<blockquote style="margin: 0; font-family: Poppins, sans-serif; font-size: 22px; line-height: 1.45; font-weight: 500">“I switched careers in eight months, mostly learning on my phone during the commute. Lumio made it feel doable.”</blockquote>
+<figcaption class="row" style="gap: 12px; margin-top: 20px"><span class="av" style="width: 44px; height: 44px; background: #ffe4d6; color: #9a3412">JN</span><div class="col"><b class="sm">Julia Novak</b><span class="xs t2">Product designer</span></div></figcaption>
+</figure>
+</section>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const up = st.mode === 'up';
+    const on = 'background: var(--surface); color: var(--ink); box-shadow: var(--sh)';
+    const off = 'background: transparent; color: var(--ink-3)';
+    return {
+      isUp: up, isIn: !up,
+      title: up ? 'Create your account' : 'Welcome back',
+      subtitle: up ? 'Join learners in 140+ countries. It’s free to sign up.' : 'Log in to pick up where you left off.',
+      cta: up ? 'Create account' : 'Log in',
+      inSel: up ? 'false' : 'true', upSel: up ? 'true' : 'false', inStyle: up ? off : on, upStyle: up ? on : off,
+      toIn: () => this.setState({ mode: 'in' }), toUp: () => this.setState({ mode: 'up' }),
+      pwType: st.show ? 'text' : 'password', pwLabel: st.show ? 'Hide password' : 'Show password', togglePw: () => this.setState({ show: !st.show }),
+      submit: (e) => { if (e && e.preventDefault) e.preventDefault(); }
+    };
+  }
+}
+
+</script>
+</body>
+</html>

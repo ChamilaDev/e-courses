@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lumio — Home</title>
+<link rel="stylesheet" href="./lm.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="lm" style="min-height: 4700px">
+<dc-import name="Nav" active="home" hint-size="100%,72px"></dc-import>
+<section style="padding: 64px 0 88px; position: relative; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; right: -180px; top: -160px; width: 720px; height: 720px; border-radius: 50%; border: 1px solid var(--brand-line); opacity: .6"></div>
+<div aria-hidden="true" style="position: absolute; right: -60px; top: -40px; width: 480px; height: 480px; border-radius: 50%; border: 1px solid var(--brand-line); opacity: .6"></div>
+<div class="wrap g-m1" style="display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: center; position: relative">
+<div class="col" style="gap: 24px">
+<a href="Catalog.dc.html" class="row rise a1" style="gap: 10px; align-self: flex-start; height: 36px; padding: 0 6px 0 6px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; font-weight: 500"><span class="tag tag-b" style="border-radius: 999px">New</span>AI &amp; machine learning career paths<svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+<h1 class="d1 rise a2">Learn the skills that move your <span style="color: var(--brand)">career</span> forward</h1>
+<p class="lead rise a3" style="max-width: 520px">Practical, project-based courses taught by working developers, designers and analysts. Start free previews today and learn at your own pace.</p>
+<label class="search rise a4" style="max-width: 560px; height: 60px; padding-left: 22px; box-shadow: var(--sh)"><span class="t3"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"/></svg></span><input type="search" placeholder="Search for React, Python, Figma…" aria-label="Search courses" style="font-size: 16px"><a class="btn btn-p" href="Catalog.dc.html" style="height: 46px; border-radius: 999px">Search</a></label>
+<div class="row wr rise a5" style="gap: 8px"><span class="sm t3" style="margin-right: 4px">Popular:</span><sc-for list="{{popular}}" as="p" hint-placeholder-count="5"><a class="chip" href="Catalog.dc.html" style="height: 32px; font-size: 13.5px">{{p}}</a></sc-for></div>
+<div class="row rise a6" style="gap: 14px; margin-top: 8px">
+<div class="row"><sc-for list="{{faces}}" as="f" hint-placeholder-count="4"><span class="av" style="width: 36px; height: 36px; margin-left: -8px; border: 2px solid var(--bg); {{f.s}}">{{f.i}}</span></sc-for></div>
+<div class="col"><span class="row" style="gap: 6px"><span class="stars"><svg class="i s14 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s14 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s14 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s14 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s14 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span><b class="sm">4.8 average rating</b></span><span class="xs t3">from learners in 140+ countries</span></div>
+</div>
+</div>
+<div class="hide-m fade a3" style="position: relative; height: 520px">
+<div class="card float" style="position: absolute; left: 40px; top: 30px; width: 440px; padding: 14px; border-radius: 22px; box-shadow: var(--pop)">
+<div class="thumb m-grid" style="background: #1e1b4b; color: #c7d2fe; aspect-ratio: 16/10; border-radius: 14px; align-items: center; justify-content: center">
+<span class="pulse" style="width: 68px; height: 68px; border-radius: 50%; background: #fff; color: var(--brand); display: grid; place-items: center"><svg class="i s26 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+<span class="tt" style="position: absolute; left: 18px; bottom: 16px; color: #e0e7ff">React + TS</span>
+<span class="tag" style="position: absolute; right: 14px; top: 14px; background: rgba(255,255,255,.16); color: #fff">Preview · 2:14</span>
+</div>
+<div class="col" style="gap: 6px; padding: 14px 6px 4px">
+<p class="h4">React &amp; TypeScript: Build Real-World Apps</p>
+<div class="row sp"><span class="row" style="gap: 6px"><span class="rate sm">4.8</span><span class="stars"><svg class="i s13 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s13 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s13 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s13 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s13 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span><span class="xs t3">(12,480)</span></span><span class="row" style="gap: 8px"><span class="price">$14.99</span><span class="was">$89.99</span></span></div>
+</div>
+</div>
+<div class="card float2" style="position: absolute; right: 0; top: 300px; width: 280px; padding: 16px; box-shadow: var(--pop)">
+<div class="row" style="gap: 12px"><span class="thumb m-dots" style="width: 52px; height: 52px; aspect-ratio: auto; border-radius: 12px; padding: 0; background: #115e59; color: #ccfbf1; align-items: center; justify-content: center"><b class="ff" style="font-size: 15px">Py</b></span><div class="col grow" style="min-width: 0"><span class="xs t3">Continue learning</span><b class="sm">Python for Data Analysis</b></div></div>
+<div class="row sp xs t3" style="margin-top: 12px"><span>Lecture 42 of 204</span><b style="color: var(--brand)">64%</b></div>
+<div class="bar" style="margin-top: 6px"><span style="width: 64%; animation-delay: .8s"></span></div>
+</div>
+<div class="card float" style="position: absolute; left: 0; top: 388px; padding: 12px 16px 12px 12px; box-shadow: var(--pop); animation-delay: -3s">
+<div class="row" style="gap: 12px"><span style="width: 40px; height: 40px; border-radius: 12px; background: var(--amber-bg); color: var(--amber); display: grid; place-items: center"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM8.2 13.9L7 23l5-3 5 3-1.2-9.1"/></svg></span><div class="col"><b class="sm">Certificate earned</b><span class="xs t3">UI Design Fundamentals</span></div></div>
+</div>
+<div class="card float2" style="position: absolute; right: 24px; top: 0; padding: 10px 14px; box-shadow: var(--pop); border-radius: 999px">
+<div class="row sm" style="gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--green)"></span><b>1,240 learning right now</b></div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="padding: 0 0 96px">
+<div class="wrap">
+<div class="row sp wr" style="gap: 16px; align-items: flex-end; margin-bottom: 28px">
+<div class="col" style="gap: 8px"><span class="eyebrow">Categories</span><h2 class="h1">Explore top categories</h2></div>
+<a class="btn btn-s sm" href="Catalog.dc.html">All categories<svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+<div class="g-m2" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="8">
+<a class="card cat rise" href="Catalog.dc.html" style="padding: 22px; display: flex; gap: 16px; align-items: center; animation-delay: {{c.d}}">
+<span class="ci" style="width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; {{c.s}}">{{c.icon}}</span>
+<div class="col"><b class="h4">{{c.name}}</b><span class="sm t3">{{c.count}} courses</span></div>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="padding: 88px 0; background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+<div class="wrap">
+<div class="row sp wr" style="gap: 16px; align-items: flex-end; margin-bottom: 20px">
+<div class="col" style="gap: 8px"><span class="eyebrow">Trending now</span><h2 class="h1">Courses learners love this month</h2></div>
+<a class="btn btn-g sm" href="Catalog.dc.html">Browse all courses<svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+<div class="tabs" role="tablist" aria-label="Course categories" style="margin-bottom: 28px"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button class="{{t.cls}}" type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+<div class="g-m2" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 24px">
+<sc-for list="{{trending}}" as="c" hint-placeholder-count="8"><div class="rise" style="animation-delay: {{c.d}}"><dc-import name="CourseCard" course="{{c}}" hint-size="100%,370px"></dc-import></div></sc-for>
+</div>
+</div>
+</section>
+
+<section style="padding: 96px 0">
+<div class="wrap">
+<div class="col" style="gap: 8px; margin-bottom: 28px"><span class="eyebrow">Career paths</span><h2 class="h1">Not sure where to start? Follow a path</h2><p class="lead" style="max-width: 620px">Hand-picked course bundles that take you from beginner to job-ready, in the right order.</p></div>
+<div class="g-m1" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<sc-for list="{{paths}}" as="p" hint-placeholder-count="3">
+<a class="card path" href="Catalog.dc.html" style="padding: 28px; display: flex; flex-direction: column; gap: 18px; {{p.s}}">
+<div class="row sp"><span style="width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; {{p.is}}">{{p.icon}}</span><span class="tag" style="{{p.ts}}">{{p.tag}}</span></div>
+<div class="col" style="gap: 6px"><h3 class="h3">{{p.name}}</h3><p class="sm" style="opacity: .8">{{p.desc}}</p></div>
+<div class="row wr" style="gap: 6px"><sc-for list="{{p.skills}}" as="k" hint-placeholder-count="3"><span class="tag" style="{{p.ks}}">{{k}}</span></sc-for></div>
+<div class="row sp" style="margin-top: auto; padding-top: 16px; border-top: 1px solid {{p.line}}"><span class="sm" style="opacity: .85">{{p.meta}}</span><span class="row" style="gap: 6px; font-weight: 600">View path<svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="padding: 0 0 96px">
+<div class="wrap">
+<div class="g-m2" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; padding: 40px; border-radius: 24px; background: var(--brand-soft)">
+<div class="col" style="gap: 12px"><span style="width: 48px; height: 48px; border-radius: 14px; background: var(--surface); color: var(--brand); display: grid; place-items: center"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.2 8.6a4.8 4.8 0 1 1 0 6.8L12 12 5.8 15.4a4.8 4.8 0 1 1 0-6.8L12 12z"/></svg></span><b class="h4">Lifetime access</b><p class="sm t2">Buy once, learn forever, including every future update.</p></div>
+<div class="col" style="gap: 12px"><span style="width: 48px; height: 48px; border-radius: 14px; background: var(--surface); color: var(--brand); display: grid; place-items: center"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span><b class="h4">Learn by building</b><p class="sm t2">Every course ends with real projects for your portfolio.</p></div>
+<div class="col" style="gap: 12px"><span style="width: 48px; height: 48px; border-radius: 14px; background: var(--surface); color: var(--brand); display: grid; place-items: center"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM8.2 13.9L7 23l5-3 5 3-1.2-9.1"/></svg></span><b class="h4">Certificates</b><p class="sm t2">Share a certificate of completion on LinkedIn.</p></div>
+<div class="col" style="gap: 12px"><span style="width: 48px; height: 48px; border-radius: 14px; background: var(--surface); color: var(--brand); display: grid; place-items: center"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4"/></svg></span><b class="h4">30-day refund</b><p class="sm t2">Not for you? Get your money back, no questions asked.</p></div>
+</div>
+</div>
+</section>
+
+<section style="padding: 0 0 96px">
+<div class="wrap">
+<div class="col" style="gap: 8px; margin-bottom: 28px"><span class="eyebrow">Learner stories</span><h2 class="h1">What learners say</h2></div>
+<div class="g-m1" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<sc-for list="{{quotes}}" as="q" hint-placeholder-count="3">
+<figure class="card" style="margin: 0; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<span class="stars"><svg class="i s16 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s16 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s16 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s16 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s16 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span>
+<blockquote style="margin: 0; font-size: 16.5px; line-height: 1.6">“{{q.text}}”</blockquote>
+<figcaption class="row" style="gap: 12px; margin-top: auto"><span class="av" style="width: 44px; height: 44px; {{q.s}}">{{q.i}}</span><div class="col"><b class="sm">{{q.name}}</b><span class="xs t3">{{q.role}}</span></div></figcaption>
+</figure>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="padding: 0 0 96px">
+<div class="wrap">
+<div class="deep g-m1" style="border-radius: 28px; padding: 56px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: center; position: relative; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; right: -120px; bottom: -200px; width: 520px; height: 520px; border-radius: 50%; border: 1px solid #3d39a0"></div>
+<div class="col" style="gap: 16px; position: relative">
+<span class="eyebrow" style="color: #a5b4fc">Teach on Lumio</span>
+<h2 class="h1" style="color: #fff">Share what you know and earn from every enrolment</h2>
+<p class="t2" style="font-size: 17px">Create a course with our free tools, reach learners worldwide, and get paid every month.</p>
+<div class="row wr" style="gap: 12px; margin-top: 6px"><a class="btn btn-w lg" href="Instructor.dc.html">Start teaching today<svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn lg" href="#" style="color: #fff; border-color: #4a46a8">How it works</a></div>
+</div>
+<div class="g-m2" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; position: relative">
+<div class="col" style="gap: 4px; padding: 22px; border-radius: 18px; background: var(--deep-2)"><span class="ff" style="font-size: 32px; font-weight: 600">820+</span><span class="sm t2">instructors teaching</span></div>
+<div class="col" style="gap: 4px; padding: 22px; border-radius: 18px; background: var(--deep-2)"><span class="ff" style="font-size: 32px; font-weight: 600">12,400</span><span class="sm t2">courses published</span></div>
+<div class="col" style="gap: 4px; padding: 22px; border-radius: 18px; background: var(--deep-2)"><span class="ff" style="font-size: 32px; font-weight: 600">140+</span><span class="sm t2">countries reached</span></div>
+<div class="col" style="gap: 4px; padding: 22px; border-radius: 18px; background: var(--deep-2)"><span class="ff" style="font-size: 32px; font-weight: 600">Monthly</span><span class="sm t2">payouts to your bank</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,440px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const tab = st.tab || 'All';
+    const COURSES = [
+      { id: 'react', title: 'React & TypeScript: Build Real-World Apps', thumb: 'React + TS', inst: 'Daniel Okafor', ini: 'DO', av: 'background: #e0e7ff; color: #3730a3', cat: 'Development', rating: '4.8', reviews: '12,480', students: '86,214', hours: '38.5', lectures: 312, level: 'All levels', price: '$14.99', was: '$89.99', badge: 'Bestseller', bcls: 'tag-best', bg: '#1e1b4b', fg: '#c7d2fe', motif: 'm-grid', glyph: '</>', updated: 'November 2026', learn: ['Build 5 production apps with React 19 and TypeScript', 'Manage state with hooks, context and TanStack Query', 'Test components and ship to Vercel'] },
+      { id: 'python', title: 'Python for Data Analysis: Pandas, NumPy & Matplotlib', thumb: 'Python for Data', inst: 'Priya Raman', ini: 'PR', av: 'background: #ccfbf1; color: #115e59', cat: 'Data Science', rating: '4.7', reviews: '9,312', students: '61,880', hours: '27', lectures: 204, level: 'Beginner', price: '$12.99', was: '$74.99', badge: 'Bestseller', bcls: 'tag-best', bg: '#115e59', fg: '#ccfbf1', motif: 'm-dots', glyph: 'Py', updated: 'October 2026', learn: ['Clean and reshape messy data with Pandas', 'Answer real questions with grouping and joins', 'Make clear charts with Matplotlib and Seaborn'] },
+      { id: 'ui', title: 'UI Design Fundamentals: From Wireframe to Figma Prototype', thumb: 'UI Design in Figma', inst: 'Aiko Tanaka', ini: 'AT', av: 'background: #ffe4d6; color: #9a3412', cat: 'Design', rating: '4.9', reviews: '6,045', students: '38,402', hours: '19', lectures: 146, level: 'Beginner', price: '$16.99', was: '$84.99', badge: 'Top rated', bcls: 'tag-b', bg: '#fbd5c4', fg: '#7c2d12', motif: 'm-rings', glyph: 'Aa', updated: 'November 2026', learn: ['Layout, type and colour rules that make UI look right', 'Auto layout, components and variants in Figma', 'Turn a design into a clickable prototype'] },
+      { id: 'agents', title: 'Build AI Agents with LangGraph and Python', thumb: 'AI Agents with LangGraph', inst: 'Marcus Hale', ini: 'MH', av: 'background: #ede9fe; color: #5b21b6', cat: 'AI', rating: '4.8', reviews: '2,114', students: '14,960', hours: '16.5', lectures: 118, level: 'Intermediate', price: '$19.99', was: '$99.99', badge: 'New', bcls: 'tag-new', bg: '#4f46e5', fg: '#e0e7ff', motif: 'm-lines', glyph: 'AI', updated: 'December 2026', learn: ['Design agents as graphs with state and tools', 'Add memory, retrieval and human approval steps', 'Deploy an agent behind a simple API'] },
+      { id: 'marketing', title: 'Digital Marketing Strategy: SEO, Ads & Email', thumb: 'Digital Marketing', inst: 'Sofia Alvarez', ini: 'SA', av: 'background: #fef3c7; color: #92400e', cat: 'Marketing', rating: '4.6', reviews: '7,860', students: '52,317', hours: '22', lectures: 167, level: 'All levels', price: '$13.99', was: '$79.99', badge: '', bcls: '', bg: '#fde68a', fg: '#78350f', motif: 'm-dots', glyph: '%', updated: 'September 2026', learn: ['Plan a full-funnel marketing strategy', 'Run search and social ads on a small budget', 'Write email campaigns that people open'] },
+      { id: 'finance', title: 'Financial Modeling & Valuation in Excel', thumb: 'Financial Modeling', inst: 'Elena Petrova', ini: 'EP', av: 'background: #d1fae5; color: #065f46', cat: 'Business', rating: '4.7', reviews: '5,402', students: '33,091', hours: '24', lectures: 189, level: 'Intermediate', price: '$17.99', was: '$94.99', badge: 'Bestseller', bcls: 'tag-best', bg: '#064e3b', fg: '#a7f3d0', motif: 'm-grid', glyph: '$', updated: 'August 2026', learn: ['Build a three-statement model from scratch', 'Value a company with DCF and comparables', 'Present results with clean charts'] },
+      { id: 'node', title: 'Node.js & Express: Build Secure REST APIs', thumb: 'Node.js APIs', inst: 'Daniel Okafor', ini: 'DO', av: 'background: #e0e7ff; color: #3730a3', cat: 'Development', rating: '4.7', reviews: '4,930', students: '29,770', hours: '21', lectures: 158, level: 'Intermediate', price: '$14.99', was: '$84.99', badge: '', bcls: '', bg: '#111827', fg: '#86efac', motif: 'm-lines', glyph: '{ }', updated: 'October 2026', learn: ['Design clean REST endpoints with Express', 'Add auth, validation and rate limiting', 'Connect PostgreSQL and deploy'] },
+      { id: 'photo', title: 'Photography Masterclass: From Auto to Manual', thumb: 'Photography', inst: 'Lucas Meyer', ini: 'LM', av: 'background: #fce7f3; color: #9d174d', cat: 'Photography', rating: '4.8', reviews: '8,221', students: '47,560', hours: '14', lectures: 96, level: 'Beginner', price: '$11.99', was: '$69.99', badge: '', bcls: '', bg: '#3b0764', fg: '#f5d0fe', motif: 'm-rings', glyph: 'f/2', updated: 'July 2026', learn: ['Shoot in manual with confidence', 'Light portraits, food and landscapes', 'Edit photos quickly in Lightroom'] },
+      { id: 'sql', title: 'SQL for Beginners: Query Real Databases', thumb: 'SQL Basics', inst: 'Priya Raman', ini: 'PR', av: 'background: #ccfbf1; color: #115e59', cat: 'Data Science', rating: '4.7', reviews: '11,093', students: '72,405', hours: '11', lectures: 88, level: 'Beginner', price: '$10.99', was: '$59.99', badge: 'Bestseller', bcls: 'tag-best', bg: '#dbeafe', fg: '#1e3a8a', motif: 'm-grid', glyph: 'SQL', updated: 'November 2026', learn: ['Write SELECT, JOIN and GROUP BY queries', 'Answer business questions with SQL', 'Practise on a real e-commerce database'] },
+      { id: 'speaking', title: 'Public Speaking: Present with Confidence', thumb: 'Public Speaking', inst: 'Kwame Mensah', ini: 'KM', av: 'background: #ffe4e6; color: #9f1239', cat: 'Personal growth', rating: '4.6', reviews: '3,760', students: '24,118', hours: '8', lectures: 54, level: 'All levels', price: '$11.99', was: '$64.99', badge: '', bcls: '', bg: '#fecdd3', fg: '#881337', motif: 'm-rings', glyph: '“ ”', updated: 'June 2026', learn: ['Structure a talk people remember', 'Handle nerves and tough questions', 'Use slides that support you, not distract'] },
+      { id: 'next', title: 'Next.js 15: The Complete Developer Guide', thumb: 'Next.js 15', inst: 'Daniel Okafor', ini: 'DO', av: 'background: #e0e7ff; color: #3730a3', cat: 'Development', rating: '4.8', reviews: '3,215', students: '19,840', hours: '29', lectures: 221, level: 'Intermediate', price: '$15.99', was: '$89.99', badge: 'New', bcls: 'tag-new', bg: '#0a0a0a', fg: '#e5e5e5', motif: 'm-dots', glyph: 'N', updated: 'December 2026', learn: ['Server components, routing and data fetching', 'Auth, payments and a database', 'Deploy a full SaaS starter'] },
+      { id: 'ml', title: 'Machine Learning A–Z with scikit-learn', thumb: 'Machine Learning', inst: 'Priya Raman', ini: 'PR', av: 'background: #ccfbf1; color: #115e59', cat: 'Data Science', rating: '4.6', reviews: '6,882', students: '44,226', hours: '31', lectures: 236, level: 'Intermediate', price: '$16.99', was: '$94.99', badge: '', bcls: '', bg: '#ede9fe', fg: '#4c1d95', motif: 'm-dots', glyph: 'ML', updated: 'September 2026', learn: ['Train and evaluate regression and classification models', 'Pick features and avoid overfitting', 'Ship a model as a small web app'] }
+    ];
+    const tabs = ['All', 'Development', 'Data Science', 'Design', 'Business'].map((label) => ({ label, cls: 'tab' + (label === tab ? ' on' : ''), sel: label === tab ? 'true' : 'false', pick: () => this.setState({ tab: label }) }));
+    const list = COURSES.filter((c) => tab === 'All' || c.cat === tab || (tab === 'Business' && (c.cat === 'Marketing' || c.cat === 'Business')));
+    const trending = list.slice(0, 8).map((c, i) => ({ ...c, d: (0.05 + i * 0.06).toFixed(2) + 's' }));
+    const ic = (p) => p;
+    const cats = [
+      ['Development', '3,240', '#eef0ff', '#4338ca', '</>'], ['Data Science', '1,860', '#e3f6f3', '#0f766e', 'Py'], ['Design', '1,420', '#fdeee7', '#c2410c', 'Aa'], ['AI & Machine Learning', '680', '#f1ecfe', '#6d28d9', 'AI'],
+      ['Business', '2,130', '#e5f6ee', '#047857', '$'], ['Marketing', '1,210', '#fdf3d6', '#a15c07', '%'], ['Photography', '740', '#fce8f3', '#be185d', 'f/2'], ['Personal growth', '1,050', '#fde8ee', '#be123c', '“ ”']
+    ].map(([name, count, bg, fg, icon], i) => ({ name, count, icon, s: 'background: ' + bg + '; color: ' + fg + '; font-family: Poppins, sans-serif; font-weight: 700; font-size: 16px', d: (0.04 * i).toFixed(2) + 's' }));
+    const paths = [
+      { name: 'Front-end Developer', desc: 'From HTML basics to shipping React and Next.js apps.', skills: ['React', 'TypeScript', 'Next.js'], meta: '6 courses · 128 hours', tag: 'Most popular', icon: '</>',
+        s: 'background: var(--deep); color: #fff; border-color: var(--deep)', is: 'background: var(--brand); color: #fff; font-family: Poppins; font-weight: 700', ts: 'background: #fde68a; color: #78350f', ks: 'background: var(--deep-2); color: #e0e0fb', line: '#34307a' },
+      { name: 'Data Analyst', desc: 'Python, SQL and the charts that turn data into decisions.', skills: ['Python', 'SQL', 'Pandas'], meta: '5 courses · 84 hours', tag: 'In demand', icon: 'Py',
+        s: '', is: 'background: #e3f6f3; color: #0f766e; font-family: Poppins; font-weight: 700', ts: 'background: var(--green-bg); color: var(--green)', ks: 'background: var(--sunken); color: var(--ink-2)', line: 'var(--line)' },
+      { name: 'AI Engineer', desc: 'Machine learning foundations, then agents with LangGraph.', skills: ['scikit-learn', 'LangGraph', 'Python'], meta: '4 courses · 66 hours', tag: 'New', icon: 'AI',
+        s: '', is: 'background: #f1ecfe; color: #6d28d9; font-family: Poppins; font-weight: 700', ts: 'background: var(--brand-soft); color: var(--brand-ink)', ks: 'background: var(--sunken); color: var(--ink-2)', line: 'var(--line)' }
+    ];
+    const quotes = [
+      { text: 'The React course was the first one I actually finished. The projects were close enough to real work that I used two of them in my interviews.', name: 'Nethmi Silva', role: 'Front-end developer', i: 'NS', s: 'background: #e0e7ff; color: #3730a3' },
+      { text: 'Priya explains Pandas like a colleague sitting next to you. I automated a weekly report at work in my second week.', name: 'Omar Haddad', role: 'Operations analyst', i: 'OH', s: 'background: #ccfbf1; color: #115e59' },
+      { text: 'Clear, short lessons and honest feedback in the Q&A. I moved from graphic design into UI work six months later.', name: 'Julia Novak', role: 'Product designer', i: 'JN', s: 'background: #ffe4d6; color: #9a3412' }
+    ];
+    return {
+      tabs, trending, cats, paths, quotes,
+      popular: ['React', 'Python', 'UI design', 'Excel', 'LangGraph'],
+      faces: [{ i: 'NS', s: 'background: #e0e7ff; color: #3730a3' }, { i: 'OH', s: 'background: #ccfbf1; color: #115e59' }, { i: 'JN', s: 'background: #ffe4d6; color: #9a3412' }, { i: 'RK', s: 'background: #fef3c7; color: #92400e' }]
+    };
+  }
+}
+
+</script>
+</body>
+</html>

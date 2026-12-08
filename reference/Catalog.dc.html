@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Courses — catalog</title>
+<link rel="stylesheet" href="./lm.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="lm" style="min-height: 2700px">
+<dc-import name="Nav" active="browse" hint-size="100%,72px"></dc-import>
+<section style="padding: 28px 0 0">
+<div class="wrap">
+<nav class="row sm t3" aria-label="Breadcrumb" style="gap: 6px"><a href="Main.dc.html" class="tb">Home</a><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span>All courses</span></nav>
+<div class="row sp wr" style="gap: 20px; margin-top: 18px; align-items: flex-end">
+<div class="col" style="gap: 6px"><h1 class="h1 rise a1">All courses</h1><p class="t2 rise a2">Learn from 820+ instructors. Every course has free preview lessons and a 30-day refund.</p></div>
+</div>
+<div class="row wr rise a3" style="gap: 8px; margin-top: 22px"><sc-for list="{{topics}}" as="t" hint-placeholder-count="8"><button class="{{t.cls}}" type="button" aria-pressed="{{t.sel}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+</div>
+</section>
+
+<section style="padding: 28px 0 96px">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 36px; align-items: flex-start">
+<aside class="col fade a3" aria-label="Filters" style="flex: 1 1 250px; max-width: 270px; gap: 4px">
+<div class="row sp" style="padding-bottom: 14px; border-bottom: 1px solid var(--line)"><b class="h4 row" style="gap: 8px"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3H2l8 9.5V19l4 2v-8.5z"/></svg>Filters</b><button class="btn btn-g sm" type="button" onClick="{{clearAll}}" style="height: 32px; padding: 0 10px">Clear all</button></div>
+<div class="col" style="padding: 18px 0; border-bottom: 1px solid var(--line); gap: 2px"><b class="sm" style="margin-bottom: 8px">Rating</b>
+<sc-for list="{{ratings}}" as="r" hint-placeholder-count="4"><button class="{{r.cls}}" type="button" role="radio" aria-checked="{{r.sel}}" onClick="{{r.pick}}"><span class="radio"></span><span class="stars"><svg class="i s14 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s14 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s14 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s14 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s14 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span><span>{{r.label}}</span><span class="grow"></span><span class="xs t3">{{r.n}}</span></button></sc-for>
+</div>
+<div class="col" style="padding: 18px 0; border-bottom: 1px solid var(--line); gap: 2px"><b class="sm" style="margin-bottom: 8px">Video duration</b>
+<sc-for list="{{durations}}" as="r" hint-placeholder-count="3"><button class="{{r.cls}}" type="button" role="checkbox" aria-checked="{{r.sel}}" onClick="{{r.pick}}"><span class="box"><svg class="i s13" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><span>{{r.label}}</span><span class="grow"></span><span class="xs t3">{{r.n}}</span></button></sc-for>
+</div>
+<div class="col" style="padding: 18px 0; border-bottom: 1px solid var(--line); gap: 2px"><b class="sm" style="margin-bottom: 8px">Level</b>
+<sc-for list="{{levels}}" as="r" hint-placeholder-count="3"><button class="{{r.cls}}" type="button" role="checkbox" aria-checked="{{r.sel}}" onClick="{{r.pick}}"><span class="box"><svg class="i s13" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><span>{{r.label}}</span><span class="grow"></span><span class="xs t3">{{r.n}}</span></button></sc-for>
+</div>
+<div class="col" style="padding: 18px 0; border-bottom: 1px solid var(--line); gap: 2px"><b class="sm" style="margin-bottom: 8px">Price</b>
+<sc-for list="{{prices}}" as="r" hint-placeholder-count="2"><button class="{{r.cls}}" type="button" role="checkbox" aria-checked="{{r.sel}}" onClick="{{r.pick}}"><span class="box"><svg class="i s13" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><span>{{r.label}}</span><span class="grow"></span><span class="xs t3">{{r.n}}</span></button></sc-for>
+</div>
+<div class="col" style="padding: 18px 0; gap: 2px"><b class="sm" style="margin-bottom: 8px">Features</b>
+<sc-for list="{{features}}" as="r" hint-placeholder-count="3"><button class="{{r.cls}}" type="button" role="checkbox" aria-checked="{{r.sel}}" onClick="{{r.pick}}"><span class="box"><svg class="i s13" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><span>{{r.label}}</span></button></sc-for>
+</div>
+<div class="card col" style="padding: 20px; gap: 10px; margin-top: 8px; background: var(--brand-soft); border-color: var(--brand-line)">
+<span style="width: 40px; height: 40px; border-radius: 12px; background: var(--surface); color: var(--brand); display: grid; place-items: center"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM16.2 7.8l-2.1 6.4-6.4 2.1 2.1-6.4z"/></svg></span>
+<b class="h4">Not sure what to pick?</b><p class="sm t2">Answer 4 quick questions and we’ll suggest a path.</p><a class="btn btn-p sm" href="Main.dc.html" style="align-self: flex-start">Find my path</a>
+</div>
+</aside>
+
+<div class="col" style="flex: 999 1 560px; min-width: 0; gap: 20px">
+<div class="row sp wr" style="gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line)">
+<p class="t2"><b style="color: var(--ink)">{{count}} results</b> {{scopeText}}</p>
+<div class="row" style="gap: 10px">
+<label class="row sm" style="gap: 8px; height: 40px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface)"><span class="t3">Sort by</span><select aria-label="Sort by" style="border: 0; background: transparent; font: inherit; font-weight: 600; color: var(--ink); outline: none" onChange="{{sortChange}}"><option value="popular">Most popular</option><option value="rating">Highest rated</option><option value="new">Newest</option><option value="low">Price: low to high</option></select></label>
+<div class="row" role="group" aria-label="View" style="border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface); padding: 3px; gap: 2px">
+<button class="icb" type="button" aria-label="Grid view" aria-pressed="{{gridSel}}" onClick="{{toGrid}}" style="width: 34px; height: 34px; border-radius: 8px; {{gridStyle}}"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg></button>
+<button class="icb" type="button" aria-label="List view" aria-pressed="{{listSel}}" onClick="{{toList}}" style="width: 34px; height: 34px; border-radius: 8px; {{listStyle}}"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button>
+</div>
+</div>
+</div>
+<sc-if value="{{hasChips}}" hint-placeholder-val="{{ true }}">
+<div class="row wr" style="gap: 8px"><sc-for list="{{chips}}" as="c" hint-placeholder-count="2"><button class="chip" type="button" onClick="{{c.remove}}" style="height: 32px; background: var(--brand-soft); border-color: var(--brand-line); color: var(--brand-ink)">{{c.label}}<svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></sc-for></div>
+</sc-if>
+<sc-if value="{{isGrid}}" hint-placeholder-val="{{ true }}">
+<div class="g-m1" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px">
+<sc-for list="{{results}}" as="c" hint-placeholder-count="9"><div class="rise" style="animation-delay: {{c.d}}"><dc-import name="CourseCard" course="{{c}}" hint-size="100%,370px"></dc-import></div></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{isList}}" hint-placeholder-val="{{ false }}">
+<div class="col" style="gap: 0">
+<sc-for list="{{results}}" as="c" hint-placeholder-count="6">
+<a class="cc rise g-m1" href="Course.dc.html" style="display: grid; grid-template-columns: 260px minmax(0, 1fr) auto; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--line); animation-delay: {{c.d}}">
+<div class="thumb {{c.motif}}" style="background: {{c.bg}}; color: {{c.fg}}"><span class="glyph ff" style="font-weight: 700; font-size: 16px; width: 46px; height: 46px">{{c.glyph}}</span><span class="tt" style="font-size: 16px">{{c.thumb}}</span></div>
+<div class="col" style="gap: 6px"><h3>{{c.title}}</h3><p class="sm t2">{{c.learn.0}}</p><p class="xs t3">{{c.inst}}</p><div class="row" style="gap: 6px"><span class="rate sm">{{c.rating}}</span><span class="stars"><svg class="i s13 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s13 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s13 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s13 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s13 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span><span class="xs t3">({{c.reviews}}) · {{c.hours}} hours · {{c.level}}</span></div></div>
+<div class="col" style="gap: 4px; align-items: flex-end"><span class="price" style="font-size: 18px">{{c.price}}</span><span class="was">{{c.was}}</span></div>
+</a>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<div class="card col" style="padding: 48px; align-items: center; text-align: center; gap: 12px"><span style="width: 56px; height: 56px; border-radius: 16px; background: var(--brand-soft); color: var(--brand); display: grid; place-items: center"><svg class="i s24" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"/></svg></span><b class="h3">No courses match these filters</b><p class="t2">Try removing a filter or two.</p><button class="btn btn-p sm" type="button" onClick="{{clearAll}}">Clear all filters</button></div>
+</sc-if>
+<nav class="row" aria-label="Pagination" style="gap: 6px; justify-content: center; margin-top: 24px">
+<button class="icb" type="button" aria-label="Previous page" style="border: 1px solid var(--line-2)"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button class="icb" type="button" aria-current="page" style="background: var(--brand); color: #fff; font-weight: 700">1</button>
+<button class="icb" type="button" style="font-weight: 600">2</button><button class="icb" type="button" style="font-weight: 600">3</button><span class="t3" style="padding: 0 6px">…</span><button class="icb" type="button" style="font-weight: 600">207</button>
+<button class="icb" type="button" aria-label="Next page" style="border: 1px solid var(--line-2)"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</nav>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,440px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const COURSES = [
+      { id: 'react', title: 'React & TypeScript: Build Real-World Apps', thumb: 'React + TS', inst: 'Daniel Okafor', ini: 'DO', av: 'background: #e0e7ff; color: #3730a3', cat: 'Development', rating: '4.8', reviews: '12,480', students: '86,214', hours: '38.5', lectures: 312, level: 'All levels', price: '$14.99', was: '$89.99', badge: 'Bestseller', bcls: 'tag-best', bg: '#1e1b4b', fg: '#c7d2fe', motif: 'm-grid', glyph: '</>', updated: 'November 2026', learn: ['Build 5 production apps with React 19 and TypeScript', 'Manage state with hooks, context and TanStack Query', 'Test components and ship to Vercel'] },
+      { id: 'python', title: 'Python for Data Analysis: Pandas, NumPy & Matplotlib', thumb: 'Python for Data', inst: 'Priya Raman', ini: 'PR', av: 'background: #ccfbf1; color: #115e59', cat: 'Data Science', rating: '4.7', reviews: '9,312', students: '61,880', hours: '27', lectures: 204, level: 'Beginner', price: '$12.99', was: '$74.99', badge: 'Bestseller', bcls: 'tag-best', bg: '#115e59', fg: '#ccfbf1', motif: 'm-dots', glyph: 'Py', updated: 'October 2026', learn: ['Clean and reshape messy data with Pandas', 'Answer real questions with grouping and joins', 'Make clear charts with Matplotlib and Seaborn'] },
+      { id: 'ui', title: 'UI Design Fundamentals: From Wireframe to Figma Prototype', thumb: 'UI Design in Figma', inst: 'Aiko Tanaka', ini: 'AT', av: 'background: #ffe4d6; color: #9a3412', cat: 'Design', rating: '4.9', reviews: '6,045', students: '38,402', hours: '19', lectures: 146, level: 'Beginner', price: '$16.99', was: '$84.99', badge: 'Top rated', bcls: 'tag-b', bg: '#fbd5c4', fg: '#7c2d12', motif: 'm-rings', glyph: 'Aa', updated: 'November 2026', learn: ['Layout, type and colour rules that make UI look right', 'Auto layout, components and variants in Figma', 'Turn a design into a clickable prototype'] },
+      { id: 'agents', title: 'Build AI Agents with LangGraph and Python', thumb: 'AI Agents with LangGraph', inst: 'Marcus Hale', ini: 'MH', av: 'background: #ede9fe; color: #5b21b6', cat: 'AI', rating: '4.8', reviews: '2,114', students: '14,960', hours: '16.5', lectures: 118, level: 'Intermediate', price: '$19.99', was: '$99.99', badge: 'New', bcls: 'tag-new', bg: '#4f46e5', fg: '#e0e7ff', motif: 'm-lines', glyph: 'AI', updated: 'December 2026', learn: ['Design agents as graphs with state and tools', 'Add memory, retrieval and human approval steps', 'Deploy an agent behind a simple API'] },
+      { id: 'marketing', title: 'Digital Marketing Strategy: SEO, Ads & Email', thumb: 'Digital Marketing', inst: 'Sofia Alvarez', ini: 'SA', av: 'background: #fef3c7; color: #92400e', cat: 'Marketing', rating: '4.6', reviews: '7,860', students: '52,317', hours: '22', lectures: 167, level: 'All levels', price: '$13.99', was: '$79.99', badge: '', bcls: '', bg: '#fde68a', fg: '#78350f', motif: 'm-dots', glyph: '%', updated: 'September 2026', learn: ['Plan a full-funnel marketing strategy', 'Run search and social ads on a small budget', 'Write email campaigns that people open'] },
+      { id: 'finance', title: 'Financial Modeling & Valuation in Excel', thumb: 'Financial Modeling', inst: 'Elena Petrova', ini: 'EP', av: 'background: #d1fae5; color: #065f46', cat: 'Business', rating: '4.7', reviews: '5,402', students: '33,091', hours: '24', lectures: 189, level: 'Intermediate', price: '$17.99', was: '$94.99', badge: 'Bestseller', bcls: 'tag-best', bg: '#064e3b', fg: '#a7f3d0', motif: 'm-grid', glyph: '$', updated: 'August 2026', learn: ['Build a three-statement model from scratch', 'Value a company with DCF and comparables', 'Present results with clean charts'] },
+      { id: 'node', title: 'Node.js & Express: Build Secure REST APIs', thumb: 'Node.js APIs', inst: 'Daniel Okafor', ini: 'DO', av: 'background: #e0e7ff; color: #3730a3', cat: 'Development', rating: '4.7', reviews: '4,930', students: '29,770', hours: '21', lectures: 158, level: 'Intermediate', price: '$14.99', was: '$84.99', badge: '', bcls: '', bg: '#111827', fg: '#86efac', motif: 'm-lines', glyph: '{ }', updated: 'October 2026', learn: ['Design clean REST endpoints with Express', 'Add auth, validation and rate limiting', 'Connect PostgreSQL and deploy'] },
+      { id: 'photo', title: 'Photography Masterclass: From Auto to Manual', thumb: 'Photography', inst: 'Lucas Meyer', ini: 'LM', av: 'background: #fce7f3; color: #9d174d', cat: 'Photography', rating: '4.8', reviews: '8,221', students: '47,560', hours: '14', lectures: 96, level: 'Beginner', price: '$11.99', was: '$69.99', badge: '', bcls: '', bg: '#3b0764', fg: '#f5d0fe', motif: 'm-rings', glyph: 'f/2', updated: 'July 2026', learn: ['Shoot in manual with confidence', 'Light portraits, food and landscapes', 'Edit photos quickly in Lightroom'] },
+      { id: 'sql', title: 'SQL for Beginners: Query Real Databases', thumb: 'SQL Basics', inst: 'Priya Raman', ini: 'PR', av: 'background: #ccfbf1; color: #115e59', cat: 'Data Science', rating: '4.7', reviews: '11,093', students: '72,405', hours: '11', lectures: 88, level: 'Beginner', price: '$10.99', was: '$59.99', badge: 'Bestseller', bcls: 'tag-best', bg: '#dbeafe', fg: '#1e3a8a', motif: 'm-grid', glyph: 'SQL', updated: 'November 2026', learn: ['Write SELECT, JOIN and GROUP BY queries', 'Answer business questions with SQL', 'Practise on a real e-commerce database'] },
+      { id: 'speaking', title: 'Public Speaking: Present with Confidence', thumb: 'Public Speaking', inst: 'Kwame Mensah', ini: 'KM', av: 'background: #ffe4e6; color: #9f1239', cat: 'Personal growth', rating: '4.6', reviews: '3,760', students: '24,118', hours: '8', lectures: 54, level: 'All levels', price: '$11.99', was: '$64.99', badge: '', bcls: '', bg: '#fecdd3', fg: '#881337', motif: 'm-rings', glyph: '“ ”', updated: 'June 2026', learn: ['Structure a talk people remember', 'Handle nerves and tough questions', 'Use slides that support you, not distract'] },
+      { id: 'next', title: 'Next.js 15: The Complete Developer Guide', thumb: 'Next.js 15', inst: 'Daniel Okafor', ini: 'DO', av: 'background: #e0e7ff; color: #3730a3', cat: 'Development', rating: '4.8', reviews: '3,215', students: '19,840', hours: '29', lectures: 221, level: 'Intermediate', price: '$15.99', was: '$89.99', badge: 'New', bcls: 'tag-new', bg: '#0a0a0a', fg: '#e5e5e5', motif: 'm-dots', glyph: 'N', updated: 'December 2026', learn: ['Server components, routing and data fetching', 'Auth, payments and a database', 'Deploy a full SaaS starter'] },
+      { id: 'ml', title: 'Machine Learning A–Z with scikit-learn', thumb: 'Machine Learning', inst: 'Priya Raman', ini: 'PR', av: 'background: #ccfbf1; color: #115e59', cat: 'Data Science', rating: '4.6', reviews: '6,882', students: '44,226', hours: '31', lectures: 236, level: 'Intermediate', price: '$16.99', was: '$94.99', badge: '', bcls: '', bg: '#ede9fe', fg: '#4c1d95', motif: 'm-dots', glyph: 'ML', updated: 'September 2026', learn: ['Train and evaluate regression and classification models', 'Pick features and avoid overfitting', 'Ship a model as a small web app'] }
+    ];
+    const topic = st.topic || 'All';
+    const rating = st.rating || null;
+    const dur = st.dur || {}; const lvl = st.lvl || {}; const price = st.price || {}; const feat = st.feat || {};
+    const view = st.view || 'grid'; const sort = st.sort || 'popular';
+    const toggle = (key, obj, v) => () => this.setState({ [key]: { ...obj, [v]: !obj[v] } });
+    const durOf = (h) => (+h < 10 ? '0–10 hours' : +h < 20 ? '10–20 hours' : '20+ hours');
+    const lvlOf = (l) => (l === 'All levels' ? 'All levels' : l);
+    let list = COURSES.filter((c) => topic === 'All' || c.cat === topic);
+    const base = list;
+    if (rating) list = list.filter((c) => +c.rating >= rating);
+    if (Object.values(dur).some(Boolean)) list = list.filter((c) => dur[durOf(c.hours)]);
+    if (Object.values(lvl).some(Boolean)) list = list.filter((c) => lvl[lvlOf(c.level)]);
+    if (price.Free && !price.Paid) list = [];
+    const num = (s) => +String(s).replace(/[^0-9.]/g, '');
+    if (sort === 'rating') list = list.slice().sort((a, b) => b.rating - a.rating);
+    if (sort === 'low') list = list.slice().sort((a, b) => num(a.price) - num(b.price));
+    if (sort === 'new') list = list.slice().sort((a, b) => (b.badge === 'New') - (a.badge === 'New'));
+    const topics = ['All', 'Development', 'Data Science', 'Design', 'AI', 'Business', 'Marketing', 'Photography', 'Personal growth'].map((label) => ({ label, cls: 'chip' + (label === topic ? ' on' : ''), sel: label === topic ? 'true' : 'false', pick: () => this.setState({ topic: label }) }));
+    const ratings = [[4.5, '4.5 & up'], [4.0, '4.0 & up'], [3.5, '3.5 & up']].map(([v, label]) => ({ label, n: base.filter((c) => +c.rating >= v).length, cls: 'opt' + (rating === v ? ' on' : ''), sel: rating === v ? 'true' : 'false', pick: () => this.setState({ rating: rating === v ? null : v }) }));
+    const durations = ['0–10 hours', '10–20 hours', '20+ hours'].map((label) => ({ label, n: base.filter((c) => durOf(c.hours) === label).length, cls: 'opt' + (dur[label] ? ' on' : ''), sel: dur[label] ? 'true' : 'false', pick: toggle('dur', dur, label) }));
+    const levels = ['Beginner', 'Intermediate', 'All levels'].map((label) => ({ label, n: base.filter((c) => lvlOf(c.level) === label).length, cls: 'opt' + (lvl[label] ? ' on' : ''), sel: lvl[label] ? 'true' : 'false', pick: toggle('lvl', lvl, label) }));
+    const prices = [['Paid', base.length], ['Free', 0]].map(([label, n]) => ({ label, n, cls: 'opt' + (price[label] ? ' on' : ''), sel: price[label] ? 'true' : 'false', pick: toggle('price', price, label) }));
+    const features = ['Subtitles', 'Quizzes', 'Coding exercises', 'Downloadable resources'].map((label) => ({ label, cls: 'opt' + (feat[label] ? ' on' : ''), sel: feat[label] ? 'true' : 'false', pick: toggle('feat', feat, label) }));
+    const chips = [];
+    if (topic !== 'All') chips.push({ label: topic, remove: () => this.setState({ topic: 'All' }) });
+    if (rating) chips.push({ label: rating + ' stars & up', remove: () => this.setState({ rating: null }) });
+    Object.keys(dur).filter((k) => dur[k]).forEach((k) => chips.push({ label: k, remove: toggle('dur', dur, k) }));
+    Object.keys(lvl).filter((k) => lvl[k]).forEach((k) => chips.push({ label: k, remove: toggle('lvl', lvl, k) }));
+    Object.keys(price).filter((k) => price[k]).forEach((k) => chips.push({ label: k, remove: toggle('price', price, k) }));
+    Object.keys(feat).filter((k) => feat[k]).forEach((k) => chips.push({ label: k, remove: toggle('feat', feat, k) }));
+    const results = list.map((c, i) => ({ ...c, d: (0.03 + i * 0.04).toFixed(2) + 's' }));
+    const on = 'background: var(--brand-soft); color: var(--brand)';
+    return {
+      topics, ratings, durations, levels, prices, features, chips, results,
+      hasChips: chips.length > 0, count: results.length, empty: results.length === 0,
+      scopeText: topic === 'All' ? 'across every category' : 'in ' + topic,
+      isGrid: view === 'grid' && results.length > 0, isList: view === 'list' && results.length > 0,
+      gridSel: view === 'grid' ? 'true' : 'false', listSel: view === 'list' ? 'true' : 'false',
+      gridStyle: view === 'grid' ? on : '', listStyle: view === 'list' ? on : '',
+      toGrid: () => this.setState({ view: 'grid' }), toList: () => this.setState({ view: 'list' }),
+      sortChange: (e) => this.setState({ sort: e.target.value }),
+      clearAll: () => this.setState({ topic: 'All', rating: null, dur: {}, lvl: {}, price: {}, feat: {} })
+    };
+  }
+}
+
+</script>
+</body>
+</html>

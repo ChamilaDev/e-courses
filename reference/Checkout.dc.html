@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Checkout</title>
+<link rel="stylesheet" href="./lm.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="lm" style="min-height: 1300px">
+<header style="background: var(--surface); border-bottom: 1px solid var(--line)">
+<div class="wrap nav">
+<a class="logo" href="Main.dc.html"><i><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 17a8 8 0 0 1 16 0"></path><path d="M12 5V3M5.6 8.6 4.2 7.2M18.4 8.6l1.4-1.4M2 17h20"></path></svg></i>Lumio</a>
+<span class="row sm t2" style="gap: 6px; margin-left: 12px"><svg class="i s15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure checkout</span>
+<span class="grow"></span>
+<a class="btn btn-g sm" href="Cart.dc.html">Back to cart</a>
+</div>
+</header>
+<sc-if value="{{notDone}}" hint-placeholder-val="{{ true }}">
+<section style="padding: 40px 0 80px">
+<div class="wrap g-m1" style="display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 48px; align-items: start; max-width: 1120px">
+<form class="col" style="gap: 32px" onSubmit="{{pay}}">
+<div class="col" style="gap: 6px"><h1 class="h1 rise a1">Checkout</h1><p class="t2 rise a2">Two courses, lifetime access. Takes less than a minute.</p></div>
+<fieldset class="col rise a3" style="gap: 16px; border: 0; padding: 0; margin: 0">
+<legend class="h3" style="margin-bottom: 14px">Billing address</legend>
+<div class="g-m1" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<label class="field"><span class="flabel">Country</span><select class="inp"><option>Sri Lanka</option><option>India</option><option>United States</option><option>United Kingdom</option><option>Australia</option></select></label>
+<label class="field"><span class="flabel">Province <span class="t3" style="font-weight: 400">(optional)</span></span><select class="inp"><option>Western</option><option>Central</option><option>Southern</option></select></label>
+</div>
+<p class="xs t3">Lumio is required by law to collect applicable taxes based on your country.</p>
+</fieldset>
+<fieldset class="col rise a4" style="gap: 12px; border: 0; padding: 0; margin: 0">
+<legend class="h3" style="margin-bottom: 14px; display: flex; gap: 12px; align-items: center">Payment method <span class="row xs t3" style="gap: 4px; font-family: Figtree; font-weight: 500"><svg class="i s13" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg>Secured connection</span></legend>
+<sc-for list="{{methods}}" as="m" hint-placeholder-count="3">
+<div class="card" style="padding: 0; overflow: hidden; border-color: {{m.border}}; transition: border-color .25s">
+<button class="opt {{m.cls}}" type="button" role="radio" aria-checked="{{m.sel}}" onClick="{{m.pick}}" style="padding: 16px 18px; gap: 14px"><span class="radio"></span><span style="width: 40px; height: 28px; border-radius: 6px; display: grid; place-items: center; font-weight: 800; font-size: 11px; {{m.logo}}">{{m.short}}</span><b style="color: var(--ink)">{{m.label}}</b><span class="grow"></span><span class="xs t3">{{m.note}}</span></button>
+<sc-if value="{{m.showCard}}" hint-placeholder-val="{{ false }}">
+<div class="col" style="gap: 14px; padding: 4px 18px 20px 52px; animation: lm-fade .4s both">
+<label class="field"><span class="flabel">Name on card</span><input class="inp" type="text" autocomplete="cc-name" placeholder="Sara Fernando"></label>
+<label class="field"><span class="flabel">Card number</span><input class="inp" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456"></label>
+<div class="g-m1" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px"><label class="field"><span class="flabel">Expiry date</span><input class="inp" type="text" autocomplete="cc-exp" placeholder="MM / YY"></label><label class="field"><span class="flabel">CVC / CVV</span><input class="inp" type="text" inputmode="numeric" autocomplete="cc-csc" placeholder="123"></label></div>
+<button class="opt {{saveCls}}" type="button" role="checkbox" aria-checked="{{saveSel}}" onClick="{{toggleSave}}"><span class="box"><svg class="i s13" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Securely save this card for future purchases</button>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</fieldset>
+<div class="col rise a5" style="gap: 12px">
+<h2 class="h3">Order details <span class="t3" style="font-family: Figtree; font-weight: 500; font-size: 15px">(2 courses)</span></h2>
+<sc-for list="{{items}}" as="c" hint-placeholder-count="2"><div class="row" style="gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line)"><span class="thumb {{c.motif}}" style="width: 88px; aspect-ratio: 16/9; padding: 0; flex: none; background: {{c.bg}}"></span><b class="sm grow">{{c.title}}</b><div class="col" style="align-items: flex-end"><span class="price">{{c.price}}</span><span class="was xs">{{c.was}}</span></div></div></sc-for>
+</div>
+</form>
+<aside class="card col fade a4" style="padding: 26px; gap: 14px; position: sticky; top: 24px">
+<h2 class="h3">Summary</h2>
+<div class="row sp t2"><span>Original price</span><span class="num">$174.98</span></div>
+<div class="row sp t2"><span>Discounts (83% off)</span><span class="num">−$143.00</span></div>
+<div class="row sp" style="padding-top: 14px; border-top: 1px solid var(--line)"><b>Total (2 courses)</b><b class="price" style="font-size: 22px">$31.98</b></div>
+<p class="xs t3">By completing your purchase you agree to our <a href="#" class="tb" style="text-decoration: underline">Terms of Service</a>.</p>
+<button class="btn btn-p lg" type="button" onClick="{{pay}}" style="width: 100%"><svg class="i s17" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg>{{payLabel}}</button>
+<div class="row" style="gap: 12px; padding: 14px; border-radius: 12px; background: var(--green-bg)"><span style="color: var(--green)"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4"/></svg></span><div class="col"><b class="sm" style="color: var(--green)">30-day money-back guarantee</b><span class="xs t2">Not satisfied? Get a full refund within 30 days.</span></div></div>
+</aside>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<section style="padding: 80px 0 120px">
+<div class="wrap col" style="align-items: center; text-align: center; gap: 18px; max-width: 640px">
+<span style="width: 96px; height: 96px; border-radius: 50%; background: var(--green-bg); color: var(--green); display: grid; place-items: center; animation: lm-pop .6s var(--ease) both"><svg class="i s44" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>
+<h1 class="h1 rise a2">You’re enrolled!</h1>
+<p class="lead rise a3">A receipt is on its way to your inbox. Both courses are now in My learning, ready whenever you are.</p>
+<div class="row wr rise a4" style="gap: 12px; justify-content: center; margin-top: 8px"><a class="btn btn-p lg" href="Player.dc.html"><svg class="i s16 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Start learning</a><a class="btn btn-s lg" href="MyLearning.dc.html">Go to My learning</a></div>
+<div class="g-m1 rise a5" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: 100%; margin-top: 28px"><sc-for list="{{items}}" as="c" hint-placeholder-count="2"><dc-import name="CourseCard" course="{{c}}" hint-size="100%,370px"></dc-import></sc-for></div>
+</div>
+</section>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const COURSES = [
+      { id: 'react', title: 'React & TypeScript: Build Real-World Apps', thumb: 'React + TS', inst: 'Daniel Okafor', ini: 'DO', av: 'background: #e0e7ff; color: #3730a3', cat: 'Development', rating: '4.8', reviews: '12,480', students: '86,214', hours: '38.5', lectures: 312, level: 'All levels', price: '$14.99', was: '$89.99', badge: 'Bestseller', bcls: 'tag-best', bg: '#1e1b4b', fg: '#c7d2fe', motif: 'm-grid', glyph: '</>', updated: 'November 2026', learn: ['Build 5 production apps with React 19 and TypeScript', 'Manage state with hooks, context and TanStack Query', 'Test components and ship to Vercel'] },
+      { id: 'python', title: 'Python for Data Analysis: Pandas, NumPy & Matplotlib', thumb: 'Python for Data', inst: 'Priya Raman', ini: 'PR', av: 'background: #ccfbf1; color: #115e59', cat: 'Data Science', rating: '4.7', reviews: '9,312', students: '61,880', hours: '27', lectures: 204, level: 'Beginner', price: '$12.99', was: '$74.99', badge: 'Bestseller', bcls: 'tag-best', bg: '#115e59', fg: '#ccfbf1', motif: 'm-dots', glyph: 'Py', updated: 'October 2026', learn: ['Clean and reshape messy data with Pandas', 'Answer real questions with grouping and joins', 'Make clear charts with Matplotlib and Seaborn'] },
+      { id: 'ui', title: 'UI Design Fundamentals: From Wireframe to Figma Prototype', thumb: 'UI Design in Figma', inst: 'Aiko Tanaka', ini: 'AT', av: 'background: #ffe4d6; color: #9a3412', cat: 'Design', rating: '4.9', reviews: '6,045', students: '38,402', hours: '19', lectures: 146, level: 'Beginner', price: '$16.99', was: '$84.99', badge: 'Top rated', bcls: 'tag-b', bg: '#fbd5c4', fg: '#7c2d12', motif: 'm-rings', glyph: 'Aa', updated: 'November 2026', learn: ['Layout, type and colour rules that make UI look right', 'Auto layout, components and variants in Figma', 'Turn a design into a clickable prototype'] },
+      { id: 'agents', title: 'Build AI Agents with LangGraph and Python', thumb: 'AI Agents with LangGraph', inst: 'Marcus Hale', ini: 'MH', av: 'background: #ede9fe; color: #5b21b6', cat: 'AI', rating: '4.8', reviews: '2,114', students: '14,960', hours: '16.5', lectures: 118, level: 'Intermediate', price: '$19.99', was: '$99.99', badge: 'New', bcls: 'tag-new', bg: '#4f46e5', fg: '#e0e7ff', motif: 'm-lines', glyph: 'AI', updated: 'December 2026', learn: ['Design agents as graphs with state and tools', 'Add memory, retrieval and human approval steps', 'Deploy an agent behind a simple API'] },
+      { id: 'marketing', title: 'Digital Marketing Strategy: SEO, Ads & Email', thumb: 'Digital Marketing', inst: 'Sofia Alvarez', ini: 'SA', av: 'background: #fef3c7; color: #92400e', cat: 'Marketing', rating: '4.6', reviews: '7,860', students: '52,317', hours: '22', lectures: 167, level: 'All levels', price: '$13.99', was: '$79.99', badge: '', bcls: '', bg: '#fde68a', fg: '#78350f', motif: 'm-dots', glyph: '%', updated: 'September 2026', learn: ['Plan a full-funnel marketing strategy', 'Run search and social ads on a small budget', 'Write email campaigns that people open'] },
+      { id: 'finance', title: 'Financial Modeling & Valuation in Excel', thumb: 'Financial Modeling', inst: 'Elena Petrova', ini: 'EP', av: 'background: #d1fae5; color: #065f46', cat: 'Business', rating: '4.7', reviews: '5,402', students: '33,091', hours: '24', lectures: 189, level: 'Intermediate', price: '$17.99', was: '$94.99', badge: 'Bestseller', bcls: 'tag-best', bg: '#064e3b', fg: '#a7f3d0', motif: 'm-grid', glyph: '$', updated: 'August 2026', learn: ['Build a three-statement model from scratch', 'Value a company with DCF and comparables', 'Present results with clean charts'] },
+      { id: 'node', title: 'Node.js & Express: Build Secure REST APIs', thumb: 'Node.js APIs', inst: 'Daniel Okafor', ini: 'DO', av: 'background: #e0e7ff; color: #3730a3', cat: 'Development', rating: '4.7', reviews: '4,930', students: '29,770', hours: '21', lectures: 158, level: 'Intermediate', price: '$14.99', was: '$84.99', badge: '', bcls: '', bg: '#111827', fg: '#86efac', motif: 'm-lines', glyph: '{ }', updated: 'October 2026', learn: ['Design clean REST endpoints with Express', 'Add auth, validation and rate limiting', 'Connect PostgreSQL and deploy'] },
+      { id: 'photo', title: 'Photography Masterclass: From Auto to Manual', thumb: 'Photography', inst: 'Lucas Meyer', ini: 'LM', av: 'background: #fce7f3; color: #9d174d', cat: 'Photography', rating: '4.8', reviews: '8,221', students: '47,560', hours: '14', lectures: 96, level: 'Beginner', price: '$11.99', was: '$69.99', badge: '', bcls: '', bg: '#3b0764', fg: '#f5d0fe', motif: 'm-rings', glyph: 'f/2', updated: 'July 2026', learn: ['Shoot in manual with confidence', 'Light portraits, food and landscapes', 'Edit photos quickly in Lightroom'] },
+      { id: 'sql', title: 'SQL for Beginners: Query Real Databases', thumb: 'SQL Basics', inst: 'Priya Raman', ini: 'PR', av: 'background: #ccfbf1; color: #115e59', cat: 'Data Science', rating: '4.7', reviews: '11,093', students: '72,405', hours: '11', lectures: 88, level: 'Beginner', price: '$10.99', was: '$59.99', badge: 'Bestseller', bcls: 'tag-best', bg: '#dbeafe', fg: '#1e3a8a', motif: 'm-grid', glyph: 'SQL', updated: 'November 2026', learn: ['Write SELECT, JOIN and GROUP BY queries', 'Answer business questions with SQL', 'Practise on a real e-commerce database'] },
+      { id: 'speaking', title: 'Public Speaking: Present with Confidence', thumb: 'Public Speaking', inst: 'Kwame Mensah', ini: 'KM', av: 'background: #ffe4e6; color: #9f1239', cat: 'Personal growth', rating: '4.6', reviews: '3,760', students: '24,118', hours: '8', lectures: 54, level: 'All levels', price: '$11.99', was: '$64.99', badge: '', bcls: '', bg: '#fecdd3', fg: '#881337', motif: 'm-rings', glyph: '“ ”', updated: 'June 2026', learn: ['Structure a talk people remember', 'Handle nerves and tough questions', 'Use slides that support you, not distract'] },
+      { id: 'next', title: 'Next.js 15: The Complete Developer Guide', thumb: 'Next.js 15', inst: 'Daniel Okafor', ini: 'DO', av: 'background: #e0e7ff; color: #3730a3', cat: 'Development', rating: '4.8', reviews: '3,215', students: '19,840', hours: '29', lectures: 221, level: 'Intermediate', price: '$15.99', was: '$89.99', badge: 'New', bcls: 'tag-new', bg: '#0a0a0a', fg: '#e5e5e5', motif: 'm-dots', glyph: 'N', updated: 'December 2026', learn: ['Server components, routing and data fetching', 'Auth, payments and a database', 'Deploy a full SaaS starter'] },
+      { id: 'ml', title: 'Machine Learning A–Z with scikit-learn', thumb: 'Machine Learning', inst: 'Priya Raman', ini: 'PR', av: 'background: #ccfbf1; color: #115e59', cat: 'Data Science', rating: '4.6', reviews: '6,882', students: '44,226', hours: '31', lectures: 236, level: 'Intermediate', price: '$16.99', was: '$94.99', badge: '', bcls: '', bg: '#ede9fe', fg: '#4c1d95', motif: 'm-dots', glyph: 'ML', updated: 'September 2026', learn: ['Train and evaluate regression and classification models', 'Pick features and avoid overfitting', 'Ship a model as a small web app'] }
+    ];
+    const method = st.method || 'card';
+    const defs = [
+      ['card', 'Credit or debit card', 'VISA', 'background: #1a1f71; color: #fff', 'Visa, Mastercard, Amex'],
+      ['paypal', 'PayPal', 'PP', 'background: #e8f1fb; color: #003087', 'You’ll be redirected'],
+      ['gpay', 'Google Pay', 'G Pay', 'background: var(--sunken); color: var(--ink)', 'Fast checkout']
+    ];
+    const methods = defs.map(([id, label, short, logo, note]) => ({ label, short, logo, note, cls: method === id ? 'on' : '', sel: method === id ? 'true' : 'false', border: method === id ? 'var(--brand)' : 'var(--line)', showCard: method === id && id === 'card', pick: () => this.setState({ method: id }) }));
+    const pay = (e) => { if (e && e.preventDefault) e.preventDefault(); if (st.paying) return; this.setState({ paying: true }); setTimeout(() => this.setState({ done: true, paying: false }), 1200); };
+    return {
+      methods, items: COURSES.filter((c) => c.id === 'react' || c.id === 'ui'), pay,
+      done: !!st.done, notDone: !st.done, payLabel: st.paying ? 'Processing…' : 'Complete purchase · $31.98', payIcon: '',
+      saveCls: st.save ? 'on' : '', saveSel: st.save ? 'true' : 'false', toggleSave: () => this.setState({ save: !st.save })
+    };
+  }
+}
+
+</script>
+</body>
+</html>

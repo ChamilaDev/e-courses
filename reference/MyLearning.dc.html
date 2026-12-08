@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My learning</title>
+<link rel="stylesheet" href="./lm.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="lm" style="min-height: 1900px">
+<dc-import name="Nav" active="learning" hint-size="100%,72px"></dc-import>
+<section class="deep" style="padding: 44px 0 0">
+<div class="wrap">
+<div class="row sp wr" style="gap: 20px; align-items: flex-end">
+<div class="col" style="gap: 6px"><p class="rise a1" style="color: #c7c6ef">Good morning, Sara</p><h1 class="h1 rise a2" style="color: #fff">My learning</h1></div>
+<div class="row wr rise a3" style="gap: 10px"><span class="row sm" style="gap: 8px; height: 40px; padding: 0 14px; border-radius: 999px; background: var(--deep-2); color: #fde68a"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4 0 7-2.7 7-7 0-4-3-6-4-9-1.5 2-2 3-3 3-1 0-1.5-2-1.5-4C7 7 5 10 5 15c0 4.3 3 7 7 7z"/></svg><b>12-day streak</b></span><span class="row sm" style="gap: 8px; height: 40px; padding: 0 14px; border-radius: 999px; background: var(--deep-2); color: #c7d2fe"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM8.2 13.9L7 23l5-3 5 3-1.2-9.1"/></svg><b>2 certificates</b></span></div>
+</div>
+<div class="tabs" role="tablist" aria-label="My learning" style="margin-top: 28px; border-color: #34307a"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button class="{{t.cls}}" type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}<span class="tag" style="height: 20px; padding: 0 7px; border-radius: 999px; background: var(--deep-2); color: #c7c6ef">{{t.n}}</span></button></sc-for></div>
+</div>
+</section>
+
+<section style="padding: 36px 0 96px">
+<div class="wrap col" style="gap: 32px">
+<sc-if value="{{showTop}}" hint-placeholder-val="{{ true }}">
+<div class="g-m1" style="display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px">
+<a href="Player.dc.html" class="card cc rise a2" style="padding: 18px; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px; align-items: center">
+<div class="thumb m-dots" style="background: #115e59; color: #ccfbf1; align-items: center; justify-content: center"><span class="pulse" style="width: 56px; height: 56px; border-radius: 50%; background: #fff; color: #115e59; display: grid; place-items: center"><svg class="i s22 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="tt" style="position: absolute; left: 14px; bottom: 12px; font-size: 16px">Python for Data</span></div>
+<div class="col" style="gap: 10px">
+<span class="eyebrow">Continue where you left off</span>
+<h2 class="h3">Python for Data Analysis: Pandas, NumPy &amp; Matplotlib</h2>
+<p class="sm t2">Section 5 · Lecture 43: Grouping and aggregating with groupby · 11 min left</p>
+<div class="row" style="gap: 12px"><div class="bar grow" style="height: 8px"><span style="width: 64%"></span></div><b class="sm" style="color: var(--brand)">64%</b></div>
+<span class="btn btn-p" style="align-self: flex-start; margin-top: 4px"><svg class="i s15 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Resume lecture</span>
+</div>
+</a>
+<div class="card col rise a3" style="padding: 22px; gap: 16px">
+<div class="row sp"><b class="h4">Weekly goal</b><button class="btn btn-g sm" type="button" style="height: 30px; padding: 0 8px">Edit</button></div>
+<div class="row" style="gap: 18px">
+<div style="position: relative; width: 92px; height: 92px; flex: none"><svg viewBox="0 0 36 36" width="92" height="92" aria-hidden="true" style="transform: rotate(-90deg)"><circle cx="18" cy="18" r="15.5" fill="none" stroke="#ececf5" stroke-width="3.2"></circle><circle cx="18" cy="18" r="15.5" fill="none" stroke="#4f46e5" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="58.4 97.4" style="animation: lm-fade 1s both"></circle></svg><div class="col" style="position: absolute; inset: 0; align-items: center; justify-content: center"><b class="ff" style="font-size: 22px; line-height: 1">3/5</b><span class="xs t3">days</span></div></div>
+<div class="col" style="gap: 4px"><b class="sm">You’re on track</b><p class="xs t3">Learn 2 more days this week to hit your goal of 5 days.</p></div>
+</div>
+<div class="row sp" role="list" aria-label="This week">
+<sc-for list="{{week}}" as="w" hint-placeholder-count="7"><div class="col" role="listitem" style="align-items: center; gap: 6px"><span style="width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; {{w.s}}">{{w.mark}}</span><span class="xs t3">{{w.d}}</span></div></sc-for>
+</div>
+<div class="row sp sm" style="padding-top: 12px; border-top: 1px solid var(--line)"><span class="t3">This week</span><b>3h 06m learned</b></div>
+</div>
+</div>
+</sc-if>
+
+<div class="col" style="gap: 18px">
+<div class="row sp wr" style="gap: 12px"><h2 class="h2">{{heading}}</h2><label class="search" style="max-width: 300px; height: 42px"><span class="t3"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"/></svg></span><input type="search" placeholder="Search my courses" aria-label="Search my courses"></label></div>
+<sc-if value="{{isOwned}}" hint-placeholder-val="{{ true }}">
+<div class="g-m2" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 24px">
+<sc-for list="{{owned}}" as="c" hint-placeholder-count="6">
+<a href="Player.dc.html" class="cc rise" style="animation-delay: {{c.d}}">
+<div class="thumb {{c.motif}}" style="background: {{c.bg}}; color: {{c.fg}}"><span class="glyph ff" style="font-weight: 700; font-size: 16px; width: 46px; height: 46px">{{c.glyph}}</span><span class="tt" style="font-size: 16px">{{c.thumb}}</span></div>
+<h3>{{c.title}}</h3>
+<p class="xs t3">{{c.inst}}</p>
+<div class="bar" style="margin-top: 2px"><span style="width: {{c.pct}}; background: {{c.barColor}}; animation-delay: {{c.d}}"></span></div>
+<div class="row sp xs"><span class="t3">{{c.status}}</span><sc-if value="{{c.done}}" hint-placeholder-val="{{ false }}"><span class="row tb" style="gap: 4px; font-weight: 700"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM8.2 13.9L7 23l5-3 5 3-1.2-9.1"/></svg>Certificate</span></sc-if><sc-if value="{{c.notDone}}" hint-placeholder-val="{{ true }}"><span class="row t3" style="gap: 4px"><svg class="i s12 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>Rate course</span></sc-if></div>
+</a>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{isWish}}" hint-placeholder-val="{{ false }}">
+<div class="g-m2" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 24px"><sc-for list="{{wish}}" as="c" hint-placeholder-count="3"><div class="rise" style="animation-delay: {{c.d}}"><dc-import name="CourseCard" course="{{c}}" hint-size="100%,370px"></dc-import></div></sc-for></div>
+</sc-if>
+<sc-if value="{{isCerts}}" hint-placeholder-val="{{ false }}">
+<div class="g-m1" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+<sc-for list="{{certs}}" as="c" hint-placeholder-count="2">
+<div class="card rise" style="padding: 24px; display: flex; gap: 20px; align-items: center">
+<div style="width: 140px; aspect-ratio: 4/3; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); padding: 12px; display: flex; flex-direction: column; justify-content: space-between; flex: none; box-shadow: var(--sh)"><span style="color: var(--brand)"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM8.2 13.9L7 23l5-3 5 3-1.2-9.1"/></svg></span><div class="col" style="gap: 4px"><span style="height: 5px; width: 80%; border-radius: 3px; background: var(--line-2)"></span><span style="height: 5px; width: 55%; border-radius: 3px; background: var(--line)"></span></div></div>
+<div class="col" style="gap: 6px"><b class="h4">{{c.title}}</b><span class="sm t3">Completed {{c.when}} · {{c.hours}} hours</span><div class="row wr" style="gap: 8px; margin-top: 6px"><button class="btn btn-s sm" type="button"><svg class="i s15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download PDF</button><button class="btn btn-g sm" type="button"><svg class="i s15" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>Add to LinkedIn</button></div></div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,440px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const COURSES = [
+      { id: 'react', title: 'React & TypeScript: Build Real-World Apps', thumb: 'React + TS', inst: 'Daniel Okafor', ini: 'DO', av: 'background: #e0e7ff; color: #3730a3', cat: 'Development', rating: '4.8', reviews: '12,480', students: '86,214', hours: '38.5', lectures: 312, level: 'All levels', price: '$14.99', was: '$89.99', badge: 'Bestseller', bcls: 'tag-best', bg: '#1e1b4b', fg: '#c7d2fe', motif: 'm-grid', glyph: '</>', updated: 'November 2026', learn: ['Build 5 production apps with React 19 and TypeScript', 'Manage state with hooks, context and TanStack Query', 'Test components and ship to Vercel'] },
+      { id: 'python', title: 'Python for Data Analysis: Pandas, NumPy & Matplotlib', thumb: 'Python for Data', inst: 'Priya Raman', ini: 'PR', av: 'background: #ccfbf1; color: #115e59', cat: 'Data Science', rating: '4.7', reviews: '9,312', students: '61,880', hours: '27', lectures: 204, level: 'Beginner', price: '$12.99', was: '$74.99', badge: 'Bestseller', bcls: 'tag-best', bg: '#115e59', fg: '#ccfbf1', motif: 'm-dots', glyph: 'Py', updated: 'October 2026', learn: ['Clean and reshape messy data with Pandas', 'Answer real questions with grouping and joins', 'Make clear charts with Matplotlib and Seaborn'] },
+      { id: 'ui', title: 'UI Design Fundamentals: From Wireframe to Figma Prototype', thumb: 'UI Design in Figma', inst: 'Aiko Tanaka', ini: 'AT', av: 'background: #ffe4d6; color: #9a3412', cat: 'Design', rating: '4.9', reviews: '6,045', students: '38,402', hours: '19', lectures: 146, level: 'Beginner', price: '$16.99', was: '$84.99', badge: 'Top rated', bcls: 'tag-b', bg: '#fbd5c4', fg: '#7c2d12', motif: 'm-rings', glyph: 'Aa', updated: 'November 2026', learn: ['Layout, type and colour rules that make UI look right', 'Auto layout, components and variants in Figma', 'Turn a design into a clickable prototype'] },
+      { id: 'agents', title: 'Build AI Agents with LangGraph and Python', thumb: 'AI Agents with LangGraph', inst: 'Marcus Hale', ini: 'MH', av: 'background: #ede9fe; color: #5b21b6', cat: 'AI', rating: '4.8', reviews: '2,114', students: '14,960', hours: '16.5', lectures: 118, level: 'Intermediate', price: '$19.99', was: '$99.99', badge: 'New', bcls: 'tag-new', bg: '#4f46e5', fg: '#e0e7ff', motif: 'm-lines', glyph: 'AI', updated: 'December 2026', learn: ['Design agents as graphs with state and tools', 'Add memory, retrieval and human approval steps', 'Deploy an agent behind a simple API'] },
+      { id: 'marketing', title: 'Digital Marketing Strategy: SEO, Ads & Email', thumb: 'Digital Marketing', inst: 'Sofia Alvarez', ini: 'SA', av: 'background: #fef3c7; color: #92400e', cat: 'Marketing', rating: '4.6', reviews: '7,860', students: '52,317', hours: '22', lectures: 167, level: 'All levels', price: '$13.99', was: '$79.99', badge: '', bcls: '', bg: '#fde68a', fg: '#78350f', motif: 'm-dots', glyph: '%', updated: 'September 2026', learn: ['Plan a full-funnel marketing strategy', 'Run search and social ads on a small budget', 'Write email campaigns that people open'] },
+      { id: 'finance', title: 'Financial Modeling & Valuation in Excel', thumb: 'Financial Modeling', inst: 'Elena Petrova', ini: 'EP', av: 'background: #d1fae5; color: #065f46', cat: 'Business', rating: '4.7', reviews: '5,402', students: '33,091', hours: '24', lectures: 189, level: 'Intermediate', price: '$17.99', was: '$94.99', badge: 'Bestseller', bcls: 'tag-best', bg: '#064e3b', fg: '#a7f3d0', motif: 'm-grid', glyph: '$', updated: 'August 2026', learn: ['Build a three-statement model from scratch', 'Value a company with DCF and comparables', 'Present results with clean charts'] },
+      { id: 'node', title: 'Node.js & Express: Build Secure REST APIs', thumb: 'Node.js APIs', inst: 'Daniel Okafor', ini: 'DO', av: 'background: #e0e7ff; color: #3730a3', cat: 'Development', rating: '4.7', reviews: '4,930', students: '29,770', hours: '21', lectures: 158, level: 'Intermediate', price: '$14.99', was: '$84.99', badge: '', bcls: '', bg: '#111827', fg: '#86efac', motif: 'm-lines', glyph: '{ }', updated: 'October 2026', learn: ['Design clean REST endpoints with Express', 'Add auth, validation and rate limiting', 'Connect PostgreSQL and deploy'] },
+      { id: 'photo', title: 'Photography Masterclass: From Auto to Manual', thumb: 'Photography', inst: 'Lucas Meyer', ini: 'LM', av: 'background: #fce7f3; color: #9d174d', cat: 'Photography', rating: '4.8', reviews: '8,221', students: '47,560', hours: '14', lectures: 96, level: 'Beginner', price: '$11.99', was: '$69.99', badge: '', bcls: '', bg: '#3b0764', fg: '#f5d0fe', motif: 'm-rings', glyph: 'f/2', updated: 'July 2026', learn: ['Shoot in manual with confidence', 'Light portraits, food and landscapes', 'Edit photos quickly in Lightroom'] },
+      { id: 'sql', title: 'SQL for Beginners: Query Real Databases', thumb: 'SQL Basics', inst: 'Priya Raman', ini: 'PR', av: 'background: #ccfbf1; color: #115e59', cat: 'Data Science', rating: '4.7', reviews: '11,093', students: '72,405', hours: '11', lectures: 88, level: 'Beginner', price: '$10.99', was: '$59.99', badge: 'Bestseller', bcls: 'tag-best', bg: '#dbeafe', fg: '#1e3a8a', motif: 'm-grid', glyph: 'SQL', updated: 'November 2026', learn: ['Write SELECT, JOIN and GROUP BY queries', 'Answer business questions with SQL', 'Practise on a real e-commerce database'] },
+      { id: 'speaking', title: 'Public Speaking: Present with Confidence', thumb: 'Public Speaking', inst: 'Kwame Mensah', ini: 'KM', av: 'background: #ffe4e6; color: #9f1239', cat: 'Personal growth', rating: '4.6', reviews: '3,760', students: '24,118', hours: '8', lectures: 54, level: 'All levels', price: '$11.99', was: '$64.99', badge: '', bcls: '', bg: '#fecdd3', fg: '#881337', motif: 'm-rings', glyph: '“ ”', updated: 'June 2026', learn: ['Structure a talk people remember', 'Handle nerves and tough questions', 'Use slides that support you, not distract'] },
+      { id: 'next', title: 'Next.js 15: The Complete Developer Guide', thumb: 'Next.js 15', inst: 'Daniel Okafor', ini: 'DO', av: 'background: #e0e7ff; color: #3730a3', cat: 'Development', rating: '4.8', reviews: '3,215', students: '19,840', hours: '29', lectures: 221, level: 'Intermediate', price: '$15.99', was: '$89.99', badge: 'New', bcls: 'tag-new', bg: '#0a0a0a', fg: '#e5e5e5', motif: 'm-dots', glyph: 'N', updated: 'December 2026', learn: ['Server components, routing and data fetching', 'Auth, payments and a database', 'Deploy a full SaaS starter'] },
+      { id: 'ml', title: 'Machine Learning A–Z with scikit-learn', thumb: 'Machine Learning', inst: 'Priya Raman', ini: 'PR', av: 'background: #ccfbf1; color: #115e59', cat: 'Data Science', rating: '4.6', reviews: '6,882', students: '44,226', hours: '31', lectures: 236, level: 'Intermediate', price: '$16.99', was: '$94.99', badge: '', bcls: '', bg: '#ede9fe', fg: '#4c1d95', motif: 'm-dots', glyph: 'ML', updated: 'September 2026', learn: ['Train and evaluate regression and classification models', 'Pick features and avoid overfitting', 'Ship a model as a small web app'] }
+    ];
+    const tab = st.tab || 'all';
+    const byId = (id) => COURSES.find((c) => c.id === id);
+    const prog = [['python', 64], ['react', 12], ['ui', 0], ['photo', 38], ['sql', 100], ['finance', 100]];
+    const ownedAll = prog.map(([id, p]) => ({ ...byId(id), p }));
+    const filt = { all: () => true, progress: (c) => c.p > 0 && c.p < 100, done: (c) => c.p === 100 };
+    const owned = ownedAll.filter(filt[tab] || filt.all).map((c, i) => ({
+      ...c, pct: c.p + '%', done: c.p === 100, notDone: c.p < 100, barColor: c.p === 100 ? 'var(--green)' : 'var(--brand)',
+      status: c.p === 100 ? 'Completed' : c.p === 0 ? 'Start course' : c.p + '% complete', d: (0.05 + i * 0.06).toFixed(2) + 's'
+    }));
+    const wish = ['agents', 'next', 'ml'].map(byId).map((c, i) => ({ ...c, d: (0.05 + i * 0.06).toFixed(2) + 's' }));
+    const defs = [['all', 'All courses', 6], ['progress', 'In progress', 3], ['done', 'Completed', 2], ['wish', 'Wishlist', 3], ['certs', 'Certificates', 2]];
+    const tabs = defs.map(([id, label, n]) => ({ label, n, cls: 'tab' + (id === tab ? ' on' : ''), sel: id === tab ? 'true' : 'false', style: id === tab ? 'color: #fff; border-color: #a5b4fc' : 'color: #b9b8e6', pick: () => this.setState({ tab: id }) }));
+    const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+    const doneDays = [true, true, false, true, false, false, false];
+    const week = days.map((d, i) => ({ d, mark: doneDays[i] ? '✓' : i === 4 ? '•' : '', s: doneDays[i] ? 'background: var(--brand); color: #fff; font-weight: 700; font-size: 13px' : i === 4 ? 'border: 2px solid var(--brand); color: var(--brand)' : 'background: var(--sunken)' }));
+    const headings = { all: 'All courses', progress: 'In progress', done: 'Completed', wish: 'Wishlist', certs: 'Certificates' };
+    return {
+      tabs, owned, wish, week, heading: headings[tab],
+      showTop: tab === 'all' || tab === 'progress',
+      isOwned: ['all', 'progress', 'done'].includes(tab), isWish: tab === 'wish', isCerts: tab === 'certs',
+      certs: [{ title: 'SQL for Beginners: Query Real Databases', when: 'October 2026', hours: '11' }, { title: 'Financial Modeling & Valuation in Excel', when: 'August 2026', hours: '24' }]
+    };
+  }
+}
+
+</script>
+</body>
+</html>

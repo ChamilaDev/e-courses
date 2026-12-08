@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Course player</title>
+<link rel="stylesheet" href="./lm.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="lm" style="min-height: 1150px">
+<header class="deep" style="height: 64px">
+<div class="row" style="height: 100%; padding: 0 24px; gap: 18px">
+<a class="logo" href="Main.dc.html" style="color: #fff; font-size: 19px"><i style="width: 30px; height: 30px; background: #fff; color: var(--brand)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 17a8 8 0 0 1 16 0"></path><path d="M12 5V3M5.6 8.6 4.2 7.2M18.4 8.6l1.4-1.4M2 17h20"></path></svg></i>Lumio</a>
+<span style="width: 1px; height: 26px; background: #34307a"></span>
+<a href="Course.dc.html" class="sm hide-m" style="color: #e0e0fb; font-weight: 600">React &amp; TypeScript: Build Real-World Apps</a>
+<span class="grow"></span>
+<button class="btn sm hide-m" type="button" style="color: #e0e0fb; height: 38px"><svg class="i s15 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>Leave a rating</button>
+<div class="row" style="gap: 10px; color: #e0e0fb">
+<svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true" style="transform: rotate(-90deg)"><circle cx="18" cy="18" r="15" fill="none" stroke="#34307a" stroke-width="4"></circle><circle cx="18" cy="18" r="15" fill="none" stroke="#a5b4fc" stroke-width="4" stroke-linecap="round" stroke-dasharray="{{ringDash}}"></circle></svg>
+<div class="col hide-m"><b class="xs" style="color: #fff">Your progress</b><span class="xs" style="color: #c7c6ef">{{doneCount}} of 312 complete</span></div>
+</div>
+<a class="btn sm" href="MyLearning.dc.html" style="color: #fff; border-color: #4a46a8; height: 38px">Exit</a>
+</div>
+</header>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start">
+<main style="flex: 999 1 640px; min-width: 0">
+<div style="background: #0b0a1f; position: relative">
+<div style="aspect-ratio: 16/9; max-height: 720px; margin: 0 auto; position: relative; display: grid; place-items: center; overflow: hidden">
+<div class="fade a1" style="width: 78%; aspect-ratio: 16/9; border-radius: 12px; background: #15133a; border: 1px solid #2a2668; padding: 28px 32px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.6)">
+<div class="row" style="gap: 8px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #f87171"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #fbbf24"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #34d399"></span><span class="xs" style="color: #8b89c9; margin-left: 10px; font-family: monospace">src/components/Counter.tsx</span></div>
+<pre style="margin: 0; font-family: ui-monospace, Menlo, monospace; font-size: 15px; line-height: 1.75; color: #c7d2fe; white-space: pre-wrap"><span style="color: #f0abfc">import</span> { useState } <span style="color: #f0abfc">from</span> <span style="color: #86efac">'react'</span>;
+
+<span style="color: #f0abfc">export function</span> <span style="color: #93c5fd">Counter</span>({ step = 1 }: { step?: <span style="color: #fcd34d">number</span> }) {
+  <span style="color: #f0abfc">const</span> [count, setCount] = <span style="color: #93c5fd">useState</span>(0);
+  <span style="color: #f0abfc">return</span> &lt;<span style="color: #fca5a5">button</span> onClick={() =&gt; <span style="color: #93c5fd">setCount</span>(c =&gt; c + step)}&gt;{count}&lt;/<span style="color: #fca5a5">button</span>&gt;;
+}</pre>
+</div>
+<sc-if value="{{paused}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{togglePlay}}" aria-label="Play" class="pulse" style="position: absolute; width: 84px; height: 84px; border-radius: 50%; border: 0; background: #fff; color: var(--brand); display: grid; place-items: center; cursor: pointer; box-shadow: 0 10px 40px rgba(0,0,0,.4)"><svg class="i s32 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button></sc-if>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 20px 14px; background: linear-gradient(transparent, rgba(5,4,20,.85)); color: #fff">
+<div style="height: 5px; border-radius: 3px; background: rgba(255,255,255,.25); position: relative; cursor: pointer"><div style="position: absolute; inset: 0 auto 0 0; width: 52%; border-radius: 3px; background: rgba(255,255,255,.35)"></div><div style="position: absolute; inset: 0 auto 0 0; width: 34%; border-radius: 3px; background: #818cf8"></div><span style="position: absolute; left: 34%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fff"></span></div>
+<div class="row" style="gap: 6px; margin-top: 10px">
+<button class="icb" type="button" onClick="{{togglePlay}}" aria-label="{{playLabel}}" style="color: #fff"><sc-if value="{{paused}}" hint-placeholder-val="{{ true }}"><svg class="i s20 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></sc-if><sc-if value="{{playing}}" hint-placeholder-val="{{ false }}"><svg class="i s20 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"></path></svg></sc-if></button>
+<button class="icb" type="button" aria-label="Back 5 seconds" style="color: #fff"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19l-9-7 9-7zM22 19l-9-7 9-7z"/></svg></button>
+<button class="icb" type="button" aria-label="Next lecture" style="color: #fff"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l10 8-10 8zM19 5v14"/></svg></button>
+<span class="sm num" style="margin-left: 6px; color: #e0e0fb">05:38 / 16:35</span>
+<span class="grow"></span>
+<button class="btn sm" type="button" onClick="{{cycleSpeed}}" style="color: #fff; height: 34px; padding: 0 10px; font-weight: 700">{{speed}}</button>
+<button class="icb" type="button" aria-label="Captions" style="color: #fff"><span class="xs" style="border: 1.5px solid currentColor; border-radius: 4px; padding: 1px 4px; font-weight: 800">CC</span></button>
+<button class="icb" type="button" aria-label="Volume" style="color: #fff"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>
+<button class="icb" type="button" aria-label="Settings" style="color: #fff"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+<button class="icb" type="button" aria-label="Full screen" style="color: #fff"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+</div>
+</div>
+</div>
+</div>
+<div style="padding: 0 32px">
+<div class="tabs" role="tablist" aria-label="Lecture" style="gap: 24px"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button class="{{t.cls}}" type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+<div style="padding: 28px 0 56px; max-width: 860px">
+<sc-if value="{{tOverview}}" hint-placeholder-val="{{ true }}">
+<div class="col" style="gap: 18px; animation: lm-fade .4s both">
+<div class="row sp wr" style="gap: 12px"><div class="col" style="gap: 4px"><span class="sm t3">Section 2 · Lecture 13</span><h1 class="h2">useState and events</h1></div><div class="row" style="gap: 8px"><button class="btn btn-s sm" type="button"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Previous</button><button class="btn btn-p sm" type="button">Next lecture<svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+<p class="t2">Learn how React components remember things between renders. We build a counter, then a small product quantity picker, and look at why updating state with a function avoids a whole class of bugs.</p>
+<div class="g-m2" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<div class="card col" style="padding: 16px; gap: 2px"><b class="h4">4.8 <span style="color: var(--star)">★</span></b><span class="xs t3">12,480 ratings</span></div>
+<div class="card col" style="padding: 16px; gap: 2px"><b class="h4">86,214</b><span class="xs t3">students</span></div>
+<div class="card col" style="padding: 16px; gap: 2px"><b class="h4">38.5 hours</b><span class="xs t3">total</span></div>
+<div class="card col" style="padding: 16px; gap: 2px"><b class="h4">3 files</b><span class="xs t3">in this lecture</span></div>
+</div>
+<div class="col" style="gap: 8px"><b class="h4">Resources for this lecture</b><div class="row wr" style="gap: 8px"><button class="chip" type="button"><svg class="i s15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>counter-start.zip</button><button class="chip" type="button"><svg class="i s15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>counter-finished.zip</button><button class="chip" type="button"><svg class="i s15" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></svg>useState cheat sheet.pdf</button></div></div>
+</div>
+</sc-if>
+<sc-if value="{{tQa}}" hint-placeholder-val="{{ false }}">
+<div class="col" style="gap: 16px; animation: lm-fade .4s both">
+<label class="search" style="max-width: none; border-radius: 12px; height: 50px"><span class="t3"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"/></svg></span><input type="search" placeholder="Search all course questions" aria-label="Search questions"></label>
+<sc-for list="{{questions}}" as="q" hint-placeholder-count="3"><div class="row" style="gap: 14px; align-items: flex-start; padding: 16px 0; border-bottom: 1px solid var(--line)"><span class="av" style="width: 40px; height: 40px; {{q.s}}">{{q.i}}</span><div class="col grow" style="gap: 4px"><b class="sm">{{q.title}}</b><p class="sm t2">{{q.body}}</p><span class="xs t3">{{q.meta}}</span></div><div class="col" style="align-items: center; gap: 2px"><b class="sm">{{q.votes}}</b><span class="xs t3">upvotes</span></div></div></sc-for>
+<button class="btn btn-p" type="button" style="align-self: flex-start">Ask a new question</button>
+</div>
+</sc-if>
+<sc-if value="{{tNotes}}" hint-placeholder-val="{{ false }}">
+<div class="col" style="gap: 16px; animation: lm-fade .4s both">
+<div class="row" style="gap: 10px"><span class="tag tag-b" style="height: 48px; padding: 0 14px; border-radius: 12px; font-size: 14px">05:38</span><label class="grow"><span style="position: absolute; left: -9999px">New note</span><input class="inp" type="text" placeholder="Create a new note at 05:38"></label><button class="btn btn-p" type="button"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Save note</button></div>
+<div class="card col" style="padding: 18px; gap: 8px"><div class="row" style="gap: 10px"><span class="tag tag-b">02:14</span><b class="sm">Section 2 · useState and events</b></div><p class="sm t2">Use the updater function form when the new state depends on the old one: setCount(c =&gt; c + 1).</p></div>
+</div>
+</sc-if>
+<sc-if value="{{tOther}}" hint-placeholder-val="{{ false }}">
+<div class="card col" style="padding: 28px; gap: 8px; animation: lm-fade .4s both"><b class="h4">Nothing new yet</b><p class="sm t2">Your instructor hasn’t posted here yet. You’ll get an email when they do.</p></div>
+</sc-if>
+</div>
+</div>
+</main>
+<aside aria-label="Course content" style="flex: 1 1 360px; max-width: 400px; border-left: 1px solid var(--line); background: var(--surface); min-height: 1086px">
+<div class="row sp" style="padding: 18px 20px; border-bottom: 1px solid var(--line)"><b class="h4">Course content</b><button class="icb" type="button" aria-label="Close course content" style="width: 34px; height: 34px"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+<sc-for list="{{sections}}" as="s" hint-placeholder-count="5">
+<div style="border-bottom: 1px solid var(--line)">
+<button class="acc-h {{s.cls}}" type="button" aria-expanded="{{s.exp}}" onClick="{{s.toggle}}" style="background: var(--sunken); padding: 14px 20px; align-items: flex-start"><div class="col grow" style="gap: 2px"><b class="sm">{{s.title}}</b><span class="xs t3">{{s.meta}}</span></div><svg class="i s16 chev" viewBox="0 0 24 24" aria-hidden="true" style="margin-top: 2px"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{s.open}}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{s.items}}" as="l" hint-placeholder-count="4">
+<div class="row" style="gap: 12px; padding: 12px 20px; align-items: flex-start; {{l.rowStyle}}">
+<button class="opt {{l.cls}}" type="button" role="checkbox" aria-checked="{{l.sel}}" aria-label="Mark {{l.name}} complete" onClick="{{l.toggle}}" style="width: auto; padding: 0; margin-top: 1px"><span class="box"><svg class="i s13" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span></button>
+<div class="col grow" style="gap: 3px"><span class="sm" style="{{l.nameStyle}}">{{l.n}}. {{l.name}}</span><span class="row xs t3" style="gap: 6px"><svg class="i s13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM10 8.5v7l6-3.5z"/></svg>{{l.len}}</span></div>
+</div>
+</sc-for>
+</sc-if>
+</div>
+</sc-for>
+</aside>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1150}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const tab = st.tab || 'overview';
+    const open = st.open || { 0: false, 1: true };
+    const speeds = ['1x', '1.25x', '1.5x', '2x'];
+    const sp = st.sp ?? 1;
+    const done = st.done || { '1-1': 1, '1-2': 1, '1-3': 1, '1-4': 1, '1-5': 1, '1-6': 1, '2-8': 1, '2-9': 1, '2-10': 1, '2-11': 1, '2-12': 1 };
+    const raw = [
+      ['Getting started', 6, 1, [['Welcome and what you’ll build', '3min'], ['Setting up Vite, VS Code and Node', '9min'], ['How this course works', '4min'], ['Course resources and code', '2min'], ['Joining the community', '3min'], ['Your first component', '11min']]],
+      ['React fundamentals', 28, 7, [['Components and JSX', '12min'], ['Props and composition', '14min'], ['Rendering lists with keys', '10min'], ['Conditional rendering', '9min'], ['Styling components', '13min'], ['Challenge: a product card', '18min'], ['useState and events', '17min'], ['Lifting state up', '15min']]],
+      ['TypeScript for React developers', 24, 35, []], ['Project 1: Task manager', 31, 59, []], ['State, context and TanStack Query', 27, 90, []]
+    ];
+    const cur = '2-13';
+    let doneCount = 0; Object.values(done).forEach((v) => { if (v) doneCount++; });
+    doneCount += 25;
+    const sections = raw.map(([title, n, start, items], si) => {
+      const sd = items.filter((_, li) => done[(si + 1) + '-' + (start + li)]).length;
+      return {
+        title: 'Section ' + (si + 1) + ': ' + title, meta: (items.length ? sd : 0) + ' / ' + n + ' · ' + (si === 1 ? '3h 46min' : si === 0 ? '32min' : '3h 20min'),
+        open: !!open[si], cls: open[si] ? 'open' : '', exp: open[si] ? 'true' : 'false', toggle: () => this.setState({ open: { ...open, [si]: !open[si] } }),
+        items: items.map(([name, len], li) => {
+          const key = (si + 1) + '-' + (start + li); const isCur = key === cur; const isDone = !!done[key];
+          return { name, len, n: start + li, cls: isDone ? 'on' : '', sel: isDone ? 'true' : 'false', toggle: () => this.setState({ done: { ...done, [key]: !isDone } }),
+            rowStyle: isCur ? 'background: var(--brand-soft); box-shadow: inset 3px 0 0 var(--brand)' : '', nameStyle: isCur ? 'font-weight: 700; color: var(--brand-ink)' : '' };
+        })
+      };
+    });
+    const pct = doneCount / 312;
+    const C = 2 * Math.PI * 15;
+    const tabs = [['overview', 'Overview'], ['qa', 'Q&A'], ['notes', 'Notes'], ['ann', 'Announcements'], ['reviews', 'Reviews']].map(([id, label]) => ({ label, cls: 'tab' + (id === tab ? ' on' : ''), sel: id === tab ? 'true' : 'false', pick: () => this.setState({ tab: id }) }));
+    return {
+      sections, tabs, doneCount, ringDash: (C * pct).toFixed(1) + ' ' + C.toFixed(1),
+      paused: !st.playing, playing: !!st.playing, playLabel: st.playing ? 'Pause' : 'Play', togglePlay: () => this.setState({ playing: !st.playing }),
+      speed: speeds[sp], cycleSpeed: () => this.setState({ sp: (sp + 1) % speeds.length }),
+      tOverview: tab === 'overview', tQa: tab === 'qa', tNotes: tab === 'notes', tOther: tab === 'ann' || tab === 'reviews',
+      questions: [
+        { i: 'MP', s: 'background: #e0e7ff; color: #3730a3', title: 'Why does my count only go up by one when I click fast?', body: 'I call setCount(count + 1) twice in the handler but it only adds one.', meta: 'Maya P. · Lecture 13 · 2 days ago · Instructor answered', votes: 48 },
+        { i: 'JL', s: 'background: #fef3c7; color: #92400e', title: 'Should step be a prop or state here?', body: 'It never changes inside the component, so I think prop, but not sure.', meta: 'James L. · Lecture 13 · 5 days ago · 3 replies', votes: 21 },
+        { i: 'AK', s: 'background: #d1fae5; color: #065f46', title: 'TypeScript error on the default value', body: 'Getting “Type undefined is not assignable” when I remove the default.', meta: 'Anil K. · Lecture 13 · 1 week ago · 6 replies', votes: 12 }
+      ]
+    };
+  }
+}
+
+</script>
+</body>
+</html>

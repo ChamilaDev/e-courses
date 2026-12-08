@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Course detail</title>
+<link rel="stylesheet" href="./lm.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="lm" style="min-height: 4400px">
+<dc-import name="Nav" active="browse" hint-size="100%,72px"></dc-import>
+<section class="deep" style="padding: 36px 0 48px">
+<div class="wrap g-m1" style="display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 48px">
+<div class="col" style="gap: 16px">
+<nav class="row sm wr" aria-label="Breadcrumb" style="gap: 6px; color: #a5b4fc"><a href="Main.dc.html">Home</a><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><a href="Catalog.dc.html">Development</a><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span style="color: #c7c6ef">Web development</span></nav>
+<h1 class="h1 rise a1" style="color: #fff">React &amp; TypeScript: Build Real-World Apps</h1>
+<p class="rise a2" style="font-size: 18px; color: #dcdcf7; max-width: 720px">Go from React basics to shipping five production apps with TypeScript, TanStack Query, testing and deployment, in one practical course.</p>
+<div class="row wr rise a3" style="gap: 10px 16px">
+<span class="tag tag-best">Bestseller</span>
+<span class="row" style="gap: 6px"><b style="color: #fbbf24">4.8</b><span class="stars" style="color: #fbbf24"><svg class="i s14 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s14 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s14 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s14 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s14 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span><a href="#reviews" class="sm" style="color: #a5b4fc; text-decoration: underline">(12,480 ratings)</a></span>
+<span class="sm" style="color: #dcdcf7">86,214 students</span>
+</div>
+<p class="sm rise a4" style="color: #dcdcf7">Created by <a href="Instructor.dc.html" style="color: #a5b4fc; text-decoration: underline">Daniel Okafor</a></p>
+<div class="row wr sm rise a4" style="gap: 18px; color: #dcdcf7"><span class="row" style="gap: 6px"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2"/></svg>Last updated November 2026</span><span class="row" style="gap: 6px"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>English</span><span class="row" style="gap: 6px"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>English, Spanish, Hindi subtitles</span></div>
+</div>
+<div class="hide-m"></div>
+</div>
+</section>
+
+<section style="padding: 40px 0 96px">
+<div class="wrap g-m1" style="display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 48px; align-items: start">
+<div class="col" style="gap: 40px; min-width: 0">
+<div class="card" style="padding: 28px">
+<h2 class="h2" style="font-size: 22px">What you’ll learn</h2>
+<ul class="g-m1" style="list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px">
+<sc-for list="{{learn}}" as="l" hint-placeholder-count="8"><li class="row sm" style="gap: 10px; align-items: flex-start"><span style="color: var(--brand); padding-top: 2px"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>{{l}}</li></sc-for>
+</ul>
+</div>
+
+<div class="col" style="gap: 14px">
+<div class="row sp wr" style="gap: 12px; align-items: flex-end"><div class="col" style="gap: 4px"><h2 class="h2" style="font-size: 22px">Course content</h2><p class="sm t3">12 sections · 312 lectures · 38h 32m total length</p></div><button class="btn btn-g sm" type="button" onClick="{{toggleAll}}">{{allLabel}}</button></div>
+<div class="acc">
+<sc-for list="{{sections}}" as="s" hint-placeholder-count="8">
+<div style="border-top: 1px solid var(--line)">
+<button class="acc-h {{s.cls}}" type="button" aria-expanded="{{s.exp}}" onClick="{{s.toggle}}"><svg class="i s16 chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg><b class="grow h4" style="font-size: 15px">{{s.title}}</b><span class="sm t3">{{s.meta}}</span></button>
+<sc-if value="{{s.open}}" hint-placeholder-val="{{ false }}">
+<ul style="list-style: none; margin: 0; padding: 8px 20px 12px">
+<sc-for list="{{s.items}}" as="l" hint-placeholder-count="4"><li class="row sm" style="gap: 12px; padding: 9px 0; animation: lm-fade .4s both"><span class="t3">{{l.icon}}</span><span class="grow">{{l.name}}</span><sc-if value="{{l.preview}}" hint-placeholder-val="{{ false }}"><a href="#" class="tb" style="text-decoration: underline; font-weight: 600">Preview</a></sc-if><span class="t3 num">{{l.len}}</span></li></sc-for>
+</ul>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div class="col" style="gap: 12px">
+<h2 class="h2" style="font-size: 22px">Requirements</h2>
+<ul style="margin: 0; padding-left: 20px; display: grid; gap: 6px" class="t2"><li>Comfortable with basic HTML, CSS and JavaScript (variables, functions, arrays)</li><li>A computer with Node.js installed. We set everything else up together.</li><li>No React or TypeScript experience needed</li></ul>
+</div>
+
+<div class="col" style="gap: 12px">
+<h2 class="h2" style="font-size: 22px">Description</h2>
+<p class="t2">Most React courses stop at a to-do list. This one doesn’t. You’ll build five apps that look and behave like real products: a task manager, a markets dashboard, a booking flow with payments, a chat app and a full SaaS starter. Each one adds a new layer, from components and hooks to typed APIs, caching, testing and deployment.</p>
+<p class="t2">Every section ends with a challenge and a full solution video. You’ll get the finished code for every lecture, so you can jump in anywhere.</p>
+<b class="h4" style="margin-top: 6px">Who this course is for</b>
+<ul style="margin: 0; padding-left: 20px; display: grid; gap: 6px" class="t2"><li>JavaScript developers ready to learn React properly</li><li>React developers who want to add TypeScript</li><li>Bootcamp grads who need portfolio projects</li></ul>
+</div>
+
+<div class="col" style="gap: 16px">
+<h2 class="h2" style="font-size: 22px">Your instructor</h2>
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div class="row" style="gap: 18px"><span class="av" style="width: 88px; height: 88px; font-size: 28px; background: #e0e7ff; color: #3730a3">DO</span><div class="col" style="gap: 4px"><a href="Instructor.dc.html" class="h3 tb" style="text-decoration: underline">Daniel Okafor</a><span class="t2">Senior front-end engineer and teacher</span>
+<div class="row wr sm t2" style="gap: 6px 16px; margin-top: 4px"><span class="row" style="gap: 6px"><span style="color: var(--star)"><svg class="i s14 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span>4.8 instructor rating</span><span class="row" style="gap: 6px"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM8.2 13.9L7 23l5-3 5 3-1.2-9.1"/></svg>20,625 reviews</span><span class="row" style="gap: 6px"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>135,824 students</span><span class="row" style="gap: 6px"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM10 8.5v7l6-3.5z"/></svg>3 courses</span></div></div></div>
+<p class="t2 sm">Daniel has built web apps for fintech and logistics companies for twelve years and led front-end teams in Lagos and London. He teaches the way he mentors: small steps, real code, and an honest explanation of why things break.</p>
+</div>
+</div>
+
+<div id="reviews" class="col" style="gap: 18px">
+<h2 class="h2 row" style="font-size: 22px; gap: 10px"><span style="color: var(--star)"><svg class="i s22 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span>4.8 course rating · 12,480 ratings</h2>
+<div class="card g-m1" style="padding: 24px; display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 28px; align-items: center">
+<div class="col" style="align-items: center; gap: 6px"><span class="ff" style="font-size: 56px; font-weight: 600; color: var(--amber); line-height: 1">4.8</span><span class="stars"><svg class="i s16 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s16 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s16 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s16 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s16 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span><span class="sm t3">Course rating</span></div>
+<div class="col" style="gap: 8px"><sc-for list="{{dist}}" as="d" hint-placeholder-count="5"><div class="row sm" style="gap: 12px"><div class="bar grow" style="height: 8px"><span style="width: {{d.pct}}; background: var(--ink-4); animation-delay: {{d.delay}}"></span></div><span class="t2" style="width: 64px">{{d.label}}</span><span class="t3 num" style="width: 36px; text-align: right">{{d.pct}}</span></div></sc-for></div>
+</div>
+<div class="g-m1" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{reviews}}" as="r" hint-placeholder-count="4">
+<article class="card col" style="padding: 22px; gap: 12px">
+<div class="row" style="gap: 12px"><span class="av" style="width: 42px; height: 42px; {{r.s}}">{{r.i}}</span><div class="col"><b class="sm">{{r.name}}</b><span class="row xs t3" style="gap: 6px"><span class="stars"><svg class="i s12 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s12 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s12 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s12 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><svg class="i s12 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span>{{r.when}}</span></div></div>
+<p class="sm t2">{{r.text}}</p>
+<div class="row xs t3" style="gap: 8px">Helpful?<button class="chip" type="button" style="height: 28px; padding: 0 10px; font-size: 12.5px">Yes</button><button class="chip" type="button" style="height: 28px; padding: 0 10px; font-size: 12.5px">No</button></div>
+</article>
+</sc-for>
+</div>
+<a class="btn btn-s" href="#reviews" style="align-self: flex-start">Show all 12,480 reviews</a>
+</div>
+
+<div class="col" style="gap: 16px">
+<h2 class="h2" style="font-size: 22px">Students also bought</h2>
+<div class="g-m1" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px"><sc-for list="{{more}}" as="c" hint-placeholder-count="3"><dc-import name="CourseCard" course="{{c}}" hint-size="100%,370px"></dc-import></sc-for></div>
+</div>
+</div>
+
+<aside style="margin-top: -340px; position: sticky; top: 24px">
+<div class="card fade a3" style="padding: 0; overflow: hidden; box-shadow: var(--pop); border-radius: 20px">
+<a href="Player.dc.html" class="thumb m-grid" style="background: #1e1b4b; color: #c7d2fe; border-radius: 0; align-items: center; justify-content: center; flex-direction: column; gap: 12px">
+<span class="pulse" style="width: 64px; height: 64px; border-radius: 50%; background: #fff; color: var(--brand); display: grid; place-items: center"><svg class="i s24 fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+<b style="color: #fff">Preview this course</b>
+</a>
+<div class="col" style="padding: 22px; gap: 14px">
+<div class="row" style="gap: 10px; align-items: baseline"><span class="price" style="font-size: 32px">$14.99</span><span class="was" style="font-size: 16px">$89.99</span><span class="tag tag-hot">83% off</span></div>
+<p class="row sm" style="gap: 6px; color: var(--red); font-weight: 600"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2"/></svg>2 days left at this price</p>
+<sc-if value="{{notAdded}}" hint-placeholder-val="{{ true }}"><button class="btn btn-p lg" type="button" onClick="{{add}}" style="width: 100%"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2M10 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM18 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg>Add to cart</button></sc-if>
+<sc-if value="{{added}}" hint-placeholder-val="{{ false }}"><a class="btn lg" href="Cart.dc.html" style="width: 100%; background: var(--green-bg); color: var(--green); animation: lm-pop .35s both"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Added · Go to cart</a></sc-if>
+<a class="btn btn-s lg" href="Checkout.dc.html" style="width: 100%">Buy now</a>
+<p class="xs t3" style="text-align: center">30-day money-back guarantee · Lifetime access</p>
+<div class="col" style="gap: 10px; padding-top: 14px; border-top: 1px solid var(--line)">
+<b class="sm">This course includes:</b>
+<ul class="sm t2" style="list-style: none; margin: 0; padding: 0; display: grid; gap: 9px">
+<li class="row" style="gap: 10px"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM10 8.5v7l6-3.5z"/></svg>38.5 hours on-demand video</li><li class="row" style="gap: 10px"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>64 coding exercises</li><li class="row" style="gap: 10px"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></svg>46 articles</li><li class="row" style="gap: 10px"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>120 downloadable resources</li><li class="row" style="gap: 10px"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2"/></svg>Access on mobile and TV</li><li class="row" style="gap: 10px"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM8.2 13.9L7 23l5-3 5 3-1.2-9.1"/></svg>Certificate of completion</li>
+</ul>
+</div>
+<div class="row sp sm" style="padding-top: 14px; border-top: 1px solid var(--line)"><button class="btn btn-g sm" type="button" style="padding: 0 8px">Share</button><button class="btn btn-g sm" type="button" style="padding: 0 8px"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>Gift this course</button><button class="btn btn-g sm" type="button" style="padding: 0 8px">Apply coupon</button></div>
+</div>
+</div>
+<div class="card col" style="padding: 20px; gap: 6px; margin-top: 16px"><b class="h4">Training 5 or more people?</b><p class="sm t2">Get your team access to 8,000+ top courses with Lumio for Teams.</p><a class="btn btn-s sm" href="#" style="align-self: flex-start; margin-top: 6px">Try Lumio for Teams</a></div>
+</aside>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,440px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const COURSES = [
+      { id: 'react', title: 'React & TypeScript: Build Real-World Apps', thumb: 'React + TS', inst: 'Daniel Okafor', ini: 'DO', av: 'background: #e0e7ff; color: #3730a3', cat: 'Development', rating: '4.8', reviews: '12,480', students: '86,214', hours: '38.5', lectures: 312, level: 'All levels', price: '$14.99', was: '$89.99', badge: 'Bestseller', bcls: 'tag-best', bg: '#1e1b4b', fg: '#c7d2fe', motif: 'm-grid', glyph: '</>', updated: 'November 2026', learn: ['Build 5 production apps with React 19 and TypeScript', 'Manage state with hooks, context and TanStack Query', 'Test components and ship to Vercel'] },
+      { id: 'python', title: 'Python for Data Analysis: Pandas, NumPy & Matplotlib', thumb: 'Python for Data', inst: 'Priya Raman', ini: 'PR', av: 'background: #ccfbf1; color: #115e59', cat: 'Data Science', rating: '4.7', reviews: '9,312', students: '61,880', hours: '27', lectures: 204, level: 'Beginner', price: '$12.99', was: '$74.99', badge: 'Bestseller', bcls: 'tag-best', bg: '#115e59', fg: '#ccfbf1', motif: 'm-dots', glyph: 'Py', updated: 'October 2026', learn: ['Clean and reshape messy data with Pandas', 'Answer real questions with grouping and joins', 'Make clear charts with Matplotlib and Seaborn'] },
+      { id: 'ui', title: 'UI Design Fundamentals: From Wireframe to Figma Prototype', thumb: 'UI Design in Figma', inst: 'Aiko Tanaka', ini: 'AT', av: 'background: #ffe4d6; color: #9a3412', cat: 'Design', rating: '4.9', reviews: '6,045', students: '38,402', hours: '19', lectures: 146, level: 'Beginner', price: '$16.99', was: '$84.99', badge: 'Top rated', bcls: 'tag-b', bg: '#fbd5c4', fg: '#7c2d12', motif: 'm-rings', glyph: 'Aa', updated: 'November 2026', learn: ['Layout, type and colour rules that make UI look right', 'Auto layout, components and variants in Figma', 'Turn a design into a clickable prototype'] },
+      { id: 'agents', title: 'Build AI Agents with LangGraph and Python', thumb: 'AI Agents with LangGraph', inst: 'Marcus Hale', ini: 'MH', av: 'background: #ede9fe; color: #5b21b6', cat: 'AI', rating: '4.8', reviews: '2,114', students: '14,960', hours: '16.5', lectures: 118, level: 'Intermediate', price: '$19.99', was: '$99.99', badge: 'New', bcls: 'tag-new', bg: '#4f46e5', fg: '#e0e7ff', motif: 'm-lines', glyph: 'AI', updated: 'December 2026', learn: ['Design agents as graphs with state and tools', 'Add memory, retrieval and human approval steps', 'Deploy an agent behind a simple API'] },
+      { id: 'marketing', title: 'Digital Marketing Strategy: SEO, Ads & Email', thumb: 'Digital Marketing', inst: 'Sofia Alvarez', ini: 'SA', av: 'background: #fef3c7; color: #92400e', cat: 'Marketing', rating: '4.6', reviews: '7,860', students: '52,317', hours: '22', lectures: 167, level: 'All levels', price: '$13.99', was: '$79.99', badge: '', bcls: '', bg: '#fde68a', fg: '#78350f', motif: 'm-dots', glyph: '%', updated: 'September 2026', learn: ['Plan a full-funnel marketing strategy', 'Run search and social ads on a small budget', 'Write email campaigns that people open'] },
+      { id: 'finance', title: 'Financial Modeling & Valuation in Excel', thumb: 'Financial Modeling', inst: 'Elena Petrova', ini: 'EP', av: 'background: #d1fae5; color: #065f46', cat: 'Business', rating: '4.7', reviews: '5,402', students: '33,091', hours: '24', lectures: 189, level: 'Intermediate', price: '$17.99', was: '$94.99', badge: 'Bestseller', bcls: 'tag-best', bg: '#064e3b', fg: '#a7f3d0', motif: 'm-grid', glyph: '$', updated: 'August 2026', learn: ['Build a three-statement model from scratch', 'Value a company with DCF and comparables', 'Present results with clean charts'] },
+      { id: 'node', title: 'Node.js & Express: Build Secure REST APIs', thumb: 'Node.js APIs', inst: 'Daniel Okafor', ini: 'DO', av: 'background: #e0e7ff; color: #3730a3', cat: 'Development', rating: '4.7', reviews: '4,930', students: '29,770', hours: '21', lectures: 158, level: 'Intermediate', price: '$14.99', was: '$84.99', badge: '', bcls: '', bg: '#111827', fg: '#86efac', motif: 'm-lines', glyph: '{ }', updated: 'October 2026', learn: ['Design clean REST endpoints with Express', 'Add auth, validation and rate limiting', 'Connect PostgreSQL and deploy'] },
+      { id: 'photo', title: 'Photography Masterclass: From Auto to Manual', thumb: 'Photography', inst: 'Lucas Meyer', ini: 'LM', av: 'background: #fce7f3; color: #9d174d', cat: 'Photography', rating: '4.8', reviews: '8,221', students: '47,560', hours: '14', lectures: 96, level: 'Beginner', price: '$11.99', was: '$69.99', badge: '', bcls: '', bg: '#3b0764', fg: '#f5d0fe', motif: 'm-rings', glyph: 'f/2', updated: 'July 2026', learn: ['Shoot in manual with confidence', 'Light portraits, food and landscapes', 'Edit photos quickly in Lightroom'] },
+      { id: 'sql', title: 'SQL for Beginners: Query Real Databases', thumb: 'SQL Basics', inst: 'Priya Raman', ini: 'PR', av: 'background: #ccfbf1; color: #115e59', cat: 'Data Science', rating: '4.7', reviews: '11,093', students: '72,405', hours: '11', lectures: 88, level: 'Beginner', price: '$10.99', was: '$59.99', badge: 'Bestseller', bcls: 'tag-best', bg: '#dbeafe', fg: '#1e3a8a', motif: 'm-grid', glyph: 'SQL', updated: 'November 2026', learn: ['Write SELECT, JOIN and GROUP BY queries', 'Answer business questions with SQL', 'Practise on a real e-commerce database'] },
+      { id: 'speaking', title: 'Public Speaking: Present with Confidence', thumb: 'Public Speaking', inst: 'Kwame Mensah', ini: 'KM', av: 'background: #ffe4e6; color: #9f1239', cat: 'Personal growth', rating: '4.6', reviews: '3,760', students: '24,118', hours: '8', lectures: 54, level: 'All levels', price: '$11.99', was: '$64.99', badge: '', bcls: '', bg: '#fecdd3', fg: '#881337', motif: 'm-rings', glyph: '“ ”', updated: 'June 2026', learn: ['Structure a talk people remember', 'Handle nerves and tough questions', 'Use slides that support you, not distract'] },
+      { id: 'next', title: 'Next.js 15: The Complete Developer Guide', thumb: 'Next.js 15', inst: 'Daniel Okafor', ini: 'DO', av: 'background: #e0e7ff; color: #3730a3', cat: 'Development', rating: '4.8', reviews: '3,215', students: '19,840', hours: '29', lectures: 221, level: 'Intermediate', price: '$15.99', was: '$89.99', badge: 'New', bcls: 'tag-new', bg: '#0a0a0a', fg: '#e5e5e5', motif: 'm-dots', glyph: 'N', updated: 'December 2026', learn: ['Server components, routing and data fetching', 'Auth, payments and a database', 'Deploy a full SaaS starter'] },
+      { id: 'ml', title: 'Machine Learning A–Z with scikit-learn', thumb: 'Machine Learning', inst: 'Priya Raman', ini: 'PR', av: 'background: #ccfbf1; color: #115e59', cat: 'Data Science', rating: '4.6', reviews: '6,882', students: '44,226', hours: '31', lectures: 236, level: 'Intermediate', price: '$16.99', was: '$94.99', badge: '', bcls: '', bg: '#ede9fe', fg: '#4c1d95', motif: 'm-dots', glyph: 'ML', updated: 'September 2026', learn: ['Train and evaluate regression and classification models', 'Pick features and avoid overfitting', 'Ship a model as a small web app'] }
+    ];
+    const open = st.open || { 0: true };
+    const P = '▶'; const D = '▤';
+    const raw = [
+      ['Getting started', '6 lectures · 42min', [['Welcome and what you’ll build', '3:12', true, P], ['Setting up Vite, VS Code and Node', '8:40', true, P], ['How this course works', '4:05', false, P], ['Course resources and code', '2 pages', false, D]]],
+      ['React fundamentals', '28 lectures · 3h 46min', [['Components and JSX', '12:20', true, P], ['Props and composition', '14:02', false, P], ['useState and events', '16:35', false, P], ['Challenge: a product card', '18:10', false, P]]],
+      ['TypeScript for React developers', '24 lectures · 3h 12min', [['Typing props and state', '15:44', false, P], ['Generics in components', '13:28', false, P]]],
+      ['Project 1: Task manager', '31 lectures · 4h 05min', []],
+      ['State, context and TanStack Query', '27 lectures · 3h 38min', []],
+      ['Project 2: Markets dashboard', '34 lectures · 4h 20min', []],
+      ['Routing, forms and validation', '22 lectures · 2h 51min', []],
+      ['Testing with Vitest and Testing Library', '19 lectures · 2h 24min', []]
+    ];
+    const sections = raw.map(([title, meta, items], i) => ({
+      title: 'Section ' + (i + 1) + ': ' + title, meta, open: !!open[i], cls: open[i] ? 'open' : '', exp: open[i] ? 'true' : 'false',
+      items: items.map(([name, len, preview, icon]) => ({ name, len, preview, icon })),
+      toggle: () => this.setState({ open: { ...open, [i]: !open[i] } })
+    }));
+    const allOpen = raw.every((_, i) => open[i]);
+    const reviews = [
+      { name: 'Ravi K.', i: 'RK', s: 'background: #fef3c7; color: #92400e', when: '2 weeks ago', text: 'Finally a course that shows how real projects are structured. The TanStack Query section alone was worth it, and Daniel answers questions fast.' },
+      { name: 'Hannah M.', i: 'HM', s: 'background: #fce7f3; color: #9d174d', when: '1 month ago', text: 'Clear pace, great projects. I liked that every challenge has a full solution video, so I never got stuck for long.' },
+      { name: 'Tomás R.', i: 'TR', s: 'background: #dbeafe; color: #1e3a8a', when: '1 month ago', text: 'Coming from Angular, the TypeScript parts made React click for me. The testing section is better than most dedicated testing courses.' },
+      { name: 'Aisha B.', i: 'AB', s: 'background: #d1fae5; color: #065f46', when: '2 months ago', text: 'I used the booking app and the dashboard in my portfolio and got two interviews. Would love even more on accessibility.' }
+    ];
+    const dist = [['5', '71%'], ['4', '21%'], ['3', '6%'], ['2', '1%'], ['1', '1%']].map(([n, pct], i) => ({ label: n + ' stars', pct, delay: (0.1 * i).toFixed(1) + 's' }));
+    return {
+      learn: ['Build five complete apps with React 19 and TypeScript', 'Write reusable, fully typed components and hooks', 'Fetch, cache and update server data with TanStack Query', 'Handle routing, forms and validation like a pro', 'Test components with Vitest and Testing Library', 'Structure a codebase the way real teams do', 'Make apps fast, accessible and responsive', 'Deploy to Vercel with CI on every push'],
+      sections, allLabel: allOpen ? 'Collapse all sections' : 'Expand all sections',
+      toggleAll: () => { const o = {}; raw.forEach((_, i) => { o[i] = !allOpen; }); this.setState({ open: o }); },
+      reviews, dist, more: COURSES.filter((c) => ['node', 'next', 'ui'].includes(c.id)),
+      added: !!st.added, notAdded: !st.added, add: () => this.setState({ added: true })
+    };
+  }
+}
+
+</script>
+</body>
+</html>
