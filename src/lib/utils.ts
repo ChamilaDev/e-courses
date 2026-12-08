@@ -13,3 +13,6 @@ export const cn = createCn({
 
 /** 4.8 */
 export const formatRating = (value: number) => value.toFixed(1)
+
+/** "Python for Data Analysis: Pandas, NumPy & Matplotlib" → "Python for Data Analysis" */
+export const shortTitle = (title: string) => title.split(":")[0]!.trim()

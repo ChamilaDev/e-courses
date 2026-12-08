@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react"
 import type { Course } from "@/data/courses"
+import { motifClass } from "@/lib/covers"
 import { cn } from "@/lib/utils"
 
 type CoverSize = "sm" | "md" | "lg"
@@ -14,12 +15,6 @@ type CourseCoverProps = {
   className?: string
 }
 
-const motifClass: Record<Course["motif"], string> = {
-  grid: "motif-grid",
-  dots: "motif-dots",
-  lines: "motif-lines",
-  rings: "motif-rings",
-}
 
 const sizes: Record<CoverSize, { box: string; tile: string; title: string }> = {
   sm: { box: "rounded-md p-2.5", tile: "top-2 right-2 size-9 rounded-[10px] text-[13px]", title: "text-sm" },
