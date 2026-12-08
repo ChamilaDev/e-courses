@@ -10,6 +10,8 @@ type CourseCoverProps = {
   size?: CoverSize
   /** Show the glyph tile. Defaults to on for md and lg, off for sm (cart thumbnails). */
   glyph?: boolean
+  /** Print the coverTitle. Off where something else sits on the cover (purchase card preview). */
+  title?: boolean
   /** Lift, shadow and glyph tilt when an ancestor with `group/course` is hovered. */
   interactive?: boolean
   className?: string
@@ -31,7 +33,7 @@ const sizes: Record<CoverSize, { box: string; tile: string; title: string }> = {
  * Generated course cover (CLAUDE.md → Course covers): 16:9, coverBg, motif pattern in coverFg,
  * glyph tile top-right, coverTitle bottom-left in Poppins 700. Decorative: the real title sits next to it.
  */
-export function CourseCover({ course, size = "md", glyph = size !== "sm", interactive = false, className }: CourseCoverProps) {
+export function CourseCover({ course, size = "md", glyph = size !== "sm", title = true, interactive = false, className }: CourseCoverProps) {
   const s = sizes[size]
   return (
     <div
@@ -68,9 +70,11 @@ export function CourseCover({ course, size = "md", glyph = size !== "sm", intera
             {course.glyph}
           </span>
         )}
+        {title && (
         <span className={cn("max-w-[72%] font-display leading-[1.1] font-bold tracking-[-0.02em]", s.title)}>
           {course.coverTitle}
         </span>
+        )}
       </div>
     </div>
   )

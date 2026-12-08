@@ -1,5 +1,5 @@
-import { PlaceholderPage } from "@/components/layout/PlaceholderPage"
+import { NotFoundState } from "@/components/layout/NotFoundState"
 
 export default function NotFound() {
-  return <PlaceholderPage title="Page not found" route="404" detail="We couldn’t find that page." />
+  return <NotFoundState title="We can’t find that page" description="The link may be broken or the page may have moved. Try a search instead." />
 }
