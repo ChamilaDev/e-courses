@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils"
 /** Career paths: 3 cards, the featured one deep indigo. Each links to the category that shares its glyph. */
 export function CareerPaths() {
   return (
-    <section aria-labelledby="paths-title" className="py-24">
+    <section id="paths" aria-labelledby="paths-title" className="scroll-mt-6 py-24">
       <div className="wrap">
         <SectionHeader
           id="paths-title"
