@@ -118,6 +118,16 @@ export const questions: Question[] = [
   { name: "Anil K.", initials: "AK", bg: "#d1fae5", fg: "#065f46", title: "TypeScript error on the default value", body: "Getting “Type undefined is not assignable” when I remove the default.", lecture: 13, when: "1 week ago", replies: "6 replies", votes: 12 },
 ];
 
+/** "What students say about …" on instructor profiles (only Daniel has dedicated quotes in the demo) */
+export type InstructorQuote = { text: string; name: string; course: string; initials: string; bg: string; fg: string };
+export const instructorQuotes: Record<string, InstructorQuote[]> = {
+  "daniel-okafor": [
+    { text: "He explains the why, not just the how. I finally understand when to reach for context and when not to.", name: "Grace O.", course: "React & TypeScript", initials: "GO", bg: "#fce7f3", fg: "#9d174d" },
+    { text: "The API course is the most practical backend course I’ve taken. Auth and rate limiting finally make sense.", name: "Sanjay M.", course: "Node.js & Express", initials: "SM", bg: "#dbeafe", fg: "#1e3a8a" },
+    { text: "Answered my question within a day with a code sample. That alone is worth the price.", name: "Lea W.", course: "Next.js 15", initials: "LW", bg: "#d1fae5", fg: "#065f46" },
+  ],
+};
+
 export const categories: { name: string; filter: Category; count: number; glyph: string; bg: string; fg: string }[] = [
   { name: "Development", filter: "Development", count: 3240, glyph: "</>", bg: "#eef0ff", fg: "#4338ca" },
   { name: "Data Science", filter: "Data Science", count: 1860, glyph: "Py", bg: "#e3f6f3", fg: "#0f766e" },

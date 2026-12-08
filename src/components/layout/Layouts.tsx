@@ -53,3 +53,8 @@ export function PlayerLayout() {
     </div>
   )
 }
+
+/** Leaf route whose parent renders the page (sign in / sign up share one mounted component) */
+export function EmptyRoute() {
+  return null
+}

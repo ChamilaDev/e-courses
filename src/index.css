@@ -178,6 +178,10 @@
   --visa: #1a1f71;            /* payment method logo tiles (reference/Checkout.dc.html) */
   --paypal: #003087;
   --paypal-bg: #e8f1fb;
+  --google-blue: #4285f4;     /* "Continue with Google" logo */
+  --google-green: #34a853;
+  --google-yellow: #fbbc05;
+  --google-red: #ea4335;
 }
 @theme inline {
   --color-brand-on-deep: var(--brand-on-deep);
@@ -190,6 +194,10 @@
   --color-visa: var(--visa);
   --color-paypal: var(--paypal);
   --color-paypal-bg: var(--paypal-bg);
+  --color-google-blue: var(--google-blue);
+  --color-google-green: var(--google-green);
+  --color-google-yellow: var(--google-yellow);
+  --color-google-red: var(--google-red);
 }
 
 /* ---- Layout ---- */

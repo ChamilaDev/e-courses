@@ -17,6 +17,9 @@ type SessionState = {
   /** Demo sign-in: no server. A name from the sign-up form replaces the demo name. */
   signIn: (details?: { name?: string; email?: string }) => void
   signOut: () => void
+  /** Instructor ids the learner follows */
+  following: string[]
+  toggleFollow: (instructorId: string) => void
 }
 
 const initialsOf = (name: string) =>
@@ -45,7 +48,9 @@ export const useSession = create<SessionState>()(
         })
       },
       signOut: () => set({ signedIn: false, user: null }),
+      following: [],
+      toggleFollow: (id) => set((s) => ({ following: s.following.includes(id) ? s.following.filter((x) => x !== id) : [...s.following, id] })),
     }),
-    { name: "lumio-session", version: 1, partialize: (s) => ({ signedIn: s.signedIn, user: s.user }) }
+    { name: "lumio-session", version: 1, partialize: (s) => ({ signedIn: s.signedIn, user: s.user, following: s.following }) }
   )
 )
