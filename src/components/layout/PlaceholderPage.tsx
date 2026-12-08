@@ -11,7 +11,7 @@ type PlaceholderPageProps = {
 /** Temporary page body used until each page is built from its reference design. */
 export function PlaceholderPage({ title, route, reference, detail }: PlaceholderPageProps) {
   return (
-    <main className="mx-auto flex min-h-svh max-w-[1280px] flex-col items-start justify-center gap-5 px-[18px] py-24 md:px-8">
+    <main className="wrap flex min-h-[60vh] flex-col items-start justify-center gap-5 py-24">
       <p className="eyebrow">{route}</p>
       <h1 className="text-h1">{title}</h1>
       {detail && <p className="text-lead">{detail}</p>}

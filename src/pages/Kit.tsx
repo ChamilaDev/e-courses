@@ -298,7 +298,7 @@ function ButtonsSection() {
         </div>
       </div>
       <div className="relative flex flex-wrap items-center gap-3 overflow-hidden rounded-2xl bg-deep p-8">
-        <span className="pointer-events-none absolute -top-24 -right-16 size-72 rounded-full border border-[#3d39a0]" />
+        <span className="pointer-events-none absolute -top-24 -right-16 size-72 rounded-full border border-deep-ring" />
         <span className="w-24 text-[12.5px] text-deep-ink">on deep</span>
         <Button variant="white">
           Start teaching <ArrowRight data-arrow />

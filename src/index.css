@@ -171,9 +171,21 @@
   --brand-on-deep: #a5b4fc;   /* active tab bar on deep headers */
   --deep-line: #34307a;       /* dividers on deep headers */
   --amber-ink: #7a4600;       /* Bestseller tag text (DESIGN.md → Tag) */
+  --deep-text: #e0e0fb;       /* bright secondary text on deep (player header, language selector) */
+  --deep-muted: #a9a8dd;      /* footer legal line */
+  --deep-line-2: #4a46a8;     /* button and field borders on deep */
+  --deep-ring: #3d39a0;       /* large thin circle outlines, the only decoration on deep (DESIGN.md) */
 }
 @theme inline {
   --color-brand-on-deep: var(--brand-on-deep);
   --color-deep-line: var(--deep-line);
   --color-amber-ink: var(--amber-ink);
+  --color-deep-text: var(--deep-text);
+  --color-deep-muted: var(--deep-muted);
+  --color-deep-line-2: var(--deep-line-2);
+  --color-deep-ring: var(--deep-ring);
 }
+
+/* ---- Layout ---- */
+/* Page container: max 1280px, 32px side padding (18px on mobile) — DESIGN.md → Layout */
+@utility wrap { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: 18px; @media (width >= 48rem) { padding-inline: 32px; } }
