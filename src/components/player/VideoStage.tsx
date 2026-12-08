@@ -1,3 +1,4 @@
+import type { ReactNode } from "react"
 import { Pause, Play } from "lucide-react"
 import { motion } from "motion/react"
 import type { Course } from "@/data/courses"
@@ -10,6 +11,8 @@ type VideoStageProps = {
   onTogglePlay: () => void
   /** 0–100 played */
   progress?: number
+  /** Player mode: the control bar (and captions) overlaid at the bottom. The surface then becomes a mouse-only toggle. */
+  children?: ReactNode
   className?: string
 }
 
@@ -28,7 +31,8 @@ const lines: [number, number, string][] = [
  * Dark mock video stage (no real video in the demo): a code slide with the course glyph and lecture title,
  * a big play button and a played bar. The button is a real, labelled toggle.
  */
-export function VideoStage({ course, lectureTitle, playing, onTogglePlay, progress = 0, className }: VideoStageProps) {
+export function VideoStage({ course, lectureTitle, playing, onTogglePlay, progress = 0, children, className }: VideoStageProps) {
+  const player = children !== undefined
   return (
     <div className={cn("relative aspect-video w-full overflow-hidden rounded-xl bg-ink text-white", className)}>
       <div aria-hidden="true" className="cover-pattern motif-grid absolute inset-0 text-deep-ring" />
@@ -50,6 +54,9 @@ export function VideoStage({ course, lectureTitle, playing, onTogglePlay, progre
         onClick={onTogglePlay}
         aria-label={playing ? "Pause preview" : "Play preview"}
         aria-pressed={playing}
+        // in the player the control bar has the accessible play button; this is a click target only
+        tabIndex={player ? -1 : undefined}
+        aria-hidden={player || undefined}
         className="absolute inset-0 grid cursor-pointer place-items-center outline-none focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
       >
         <motion.span
@@ -61,9 +68,13 @@ export function VideoStage({ course, lectureTitle, playing, onTogglePlay, progre
         </motion.span>
       </button>
 
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 bg-white/15">
-        <div className="h-full origin-left bg-brand-on-deep transition-transform duration-300" style={{ transform: `scaleX(${progress / 100})` }} />
-      </div>
+      {player ? (
+        children
+      ) : (
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 bg-white/15">
+          <div className="h-full origin-left bg-brand-on-deep transition-transform duration-300" style={{ transform: `scaleX(${progress / 100})` }} />
+        </div>
+      )}
     </div>
   )
 }

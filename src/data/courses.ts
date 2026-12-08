@@ -110,6 +110,14 @@ export const reviews: Review[] = [
   { name: "Aisha B.", initials: "AB", bg: "#d1fae5", fg: "#065f46", when: "2 months ago", rating: 4, text: "I used the booking app and the dashboard in my portfolio and got two interviews. Would love even more on accessibility." },
 ];
 
+/** Course player Q&A (shared by every course in the demo, like the curriculum and reviews) */
+export type Question = { name: string; initials: string; bg: string; fg: string; title: string; body: string; lecture: number; when: string; replies: string; votes: number };
+export const questions: Question[] = [
+  { name: "Maya P.", initials: "MP", bg: "#e0e7ff", fg: "#3730a3", title: "Why does my count only go up by one when I click fast?", body: "I call setCount(count + 1) twice in the handler but it only adds one.", lecture: 13, when: "2 days ago", replies: "Instructor answered", votes: 48 },
+  { name: "James L.", initials: "JL", bg: "#fef3c7", fg: "#92400e", title: "Should step be a prop or state here?", body: "It never changes inside the component, so I think prop, but not sure.", lecture: 13, when: "5 days ago", replies: "3 replies", votes: 21 },
+  { name: "Anil K.", initials: "AK", bg: "#d1fae5", fg: "#065f46", title: "TypeScript error on the default value", body: "Getting “Type undefined is not assignable” when I remove the default.", lecture: 13, when: "1 week ago", replies: "6 replies", votes: 12 },
+];
+
 export const categories: { name: string; filter: Category; count: number; glyph: string; bg: string; fg: string }[] = [
   { name: "Development", filter: "Development", count: 3240, glyph: "</>", bg: "#eef0ff", fg: "#4338ca" },
   { name: "Data Science", filter: "Data Science", count: 1860, glyph: "Py", bg: "#e3f6f3", fg: "#0f766e" },
